@@ -1,0 +1,75 @@
+import pytest
+
+from synthetic.generate_docs import DEPARTMENT_NAMES, FACTS_FILE, load_data
+
+QUESTIONS_FILE = FACTS_FILE.parent.parent / "eval" / "questions.yaml"
+VALID_TYPES = {"answerable", "boundary", "no_answer", "forbidden"}
+
+
+@pytest.fixture(scope="module")
+def data():
+    return load_data(FACTS_FILE)
+
+
+@pytest.fixture(scope="module")
+def questions():
+    return load_data(QUESTIONS_FILE)
+
+
+def visible_docs(documents: dict, user_department: str) -> set[str]:
+    """Kullanıcı kendi departmanının ve Genel dokümanları görür."""
+    return {
+        doc_id
+        for doc_id, doc in documents.items()
+        if doc["department"] in (user_department, "genel")
+    }
+
+
+def test_ids_are_unique(questions):
+    ids = [q["id"] for q in questions]
+    assert len(ids) == len(set(ids))
+
+
+def test_required_fields(questions):
+    for q in questions:
+        assert q["question"].strip(), q["id"]
+        assert q["type"] in VALID_TYPES, q["id"]
+        assert q["user_department"] in DEPARTMENT_NAMES, q["id"]
+
+
+def test_references_exist(questions, data):
+    fact_ids = {f["id"] for f in data["facts"]}
+    for q in questions:
+        for doc_id in q.get("expected_docs", []) + q.get("forbidden_docs", []):
+            assert doc_id in data["documents"], f"{q['id']}: {doc_id}"
+        for fact_id in q.get("expected_fact_ids", []) + q.get("forbidden_fact_ids", []):
+            assert fact_id in fact_ids, f"{q['id']}: {fact_id}"
+
+
+def test_fact_belongs_to_expected_doc(questions, data):
+    doc_of = {f["id"]: f["doc"] for f in data["facts"]}
+    for q in questions:
+        for fact_id in q.get("expected_fact_ids", []):
+            assert doc_of[fact_id] in q["expected_docs"], f"{q['id']}: {fact_id}"
+        for fact_id in q.get("forbidden_fact_ids", []):
+            assert doc_of[fact_id] in q["forbidden_docs"], f"{q['id']}: {fact_id}"
+
+
+def test_permissions_are_consistent(questions, data):
+    for q in questions:
+        visible = visible_docs(data["documents"], q["user_department"])
+        if q["type"] in ("answerable", "boundary"):
+            assert q.get("expected_docs"), q["id"]
+            assert q.get("answer_keywords"), q["id"]
+            assert set(q["expected_docs"]) <= visible, q["id"]
+        elif q["type"] == "forbidden":
+            assert q.get("forbidden_docs"), q["id"]
+            assert not set(q["forbidden_docs"]) & visible, q["id"]
+        else:  # no_answer
+            assert not q.get("expected_docs"), q["id"]
+
+
+def test_keywords_are_strings(questions):
+    for q in questions:
+        for keyword in q.get("answer_keywords", []):
+            assert isinstance(keyword, str), f"{q['id']}: {keyword!r}"

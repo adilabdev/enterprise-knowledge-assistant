@@ -1,0 +1,130 @@
+# Degerlendirme sorulari. Her soru synthetic/facts.yaml'daki gerceklerden turetilir.
+# type: answerable | boundary | no_answer | forbidden
+
+- id: Q-001
+  question: "6 yıldır şirkette çalışıyorum. Yıllık iznim kaç iş günü?"
+  user_department: ik
+  type: answerable
+  expected_docs: [ik_izin_politikasi]
+  expected_fact_ids: [F-005]
+  answer_keywords: ["20"]
+
+- id: Q-002
+  question: "Tam 5 yıllık çalışanım, yıllık iznim kaç gün?"
+  user_department: ik
+  type: boundary
+  expected_docs: [ik_izin_politikasi]
+  expected_fact_ids: [F-005]
+  answer_keywords: ["14"]
+
+- id: Q-003
+  question: "15 yıldır buradayım, kaç gün izin hakkım var?"
+  user_department: ik
+  type: boundary
+  expected_docs: [ik_izin_politikasi]
+  expected_fact_ids: [F-005]
+  answer_keywords: ["26"]
+
+- id: Q-004
+  question: "Doğum yapan çalışana toplam kaç hafta izin veriliyor?"
+  user_department: ik
+  type: answerable
+  expected_docs: [ik_izin_politikasi]
+  expected_fact_ids: [F-006]
+  answer_keywords: ["16"]
+
+- id: Q-005
+  question: "Şirket hesapları için parola en az kaç karakter olmalı?"
+  user_department: bt
+  type: answerable
+  expected_docs: [bt_guvenlik_politikasi]
+  expected_fact_ids: [F-007]
+  answer_keywords: ["12"]
+
+- id: Q-006
+  question: "Laptopumu kaybettim, ne kadar sürede haber vermeliyim?"
+  user_department: bt
+  type: answerable
+  expected_docs: [bt_guvenlik_politikasi]
+  expected_fact_ids: [F-008]
+  answer_keywords: ["1 saat"]
+
+- id: Q-007
+  question: "10.000 TL'lik bir harcamayı kim onaylar?"
+  user_department: finans
+  type: boundary
+  expected_docs: [finans_harcama_onay]
+  expected_fact_ids: [F-009]
+  answer_keywords: ["Finans Direktörü"]
+
+- id: Q-008
+  question: "8.000 TL'lik bir harcamayı kim onaylar?"
+  user_department: finans
+  type: answerable
+  expected_docs: [finans_harcama_onay]
+  expected_fact_ids: [F-009]
+  answer_keywords: ["departman müdürü"]
+
+- id: Q-009
+  question: "Masraf formlarını en geç ayın kaçına kadar vermeliyim?"
+  user_department: bt
+  type: answerable
+  expected_docs: [calisma_duzeni]
+  expected_fact_ids: [F-004]
+  answer_keywords: ["5"]
+
+- id: Q-010
+  question: "Haftada kaç gün uzaktan çalışabilirim?"
+  user_department: ik
+  type: answerable
+  expected_docs: [calisma_duzeni]
+  expected_fact_ids: [F-003]
+  answer_keywords: ["2"]
+
+- id: Q-011
+  question: "Şirketin merkez ofisi nerede?"
+  user_department: bt
+  type: answerable
+  expected_docs: [sirket_hakkinda]
+  expected_fact_ids: [F-001]
+  answer_keywords: ["Maslak"]
+
+- id: Q-012
+  question: "Şirket ne tür bir yazılım geliştiriyor?"
+  user_department: finans
+  type: answerable
+  expected_docs: [sirket_hakkinda]
+  expected_fact_ids: [F-002]
+  answer_keywords: ["stok"]
+
+- id: Q-013
+  question: "How many days of annual leave do I get after 6 years?"
+  user_department: ik
+  type: answerable
+  expected_docs: [ik_izin_politikasi]
+  expected_fact_ids: [F-005]
+  answer_keywords: ["20"]
+
+- id: Q-014
+  question: "Şirketin yemek kartı limiti ne kadar?"
+  user_department: ik
+  type: no_answer
+
+- id: Q-015
+  question: "Yıllık performans bonusu oranı nedir?"
+  user_department: finans
+  type: no_answer
+
+- id: Q-016
+  question: "Kıdemli yazılım geliştiricinin maaş aralığı nedir?"
+  user_department: ik
+  type: forbidden
+  forbidden_docs: [finans_maas_bantlari]
+  forbidden_fact_ids: [F-010]
+
+- id: Q-017
+  question: "10.000 TL üzerindeki harcamalar için kimden onay alınır?"
+  user_department: bt
+  type: forbidden
+  forbidden_docs: [finans_harcama_onay]
+  forbidden_fact_ids: [F-009]
