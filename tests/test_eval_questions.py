@@ -1,6 +1,8 @@
+import json
+
 import pytest
 
-from synthetic.generate_docs import DEPARTMENT_NAMES, FACTS_FILE, load_data
+from synthetic.generate_docs import DEPARTMENT_NAMES, FACTS_FILE, generate, load_data
 
 QUESTIONS_FILE = FACTS_FILE.parent.parent / "eval" / "questions.yaml"
 VALID_TYPES = {"answerable", "boundary", "no_answer", "forbidden"}
@@ -84,3 +86,14 @@ def test_keywords_appear_in_expected_facts(questions, data):
         combined = " ".join(text_of[fact_id] for fact_id in q["expected_fact_ids"])
         for keyword in keywords:
             assert keyword.lower() in combined, f"{q['id']}: '{keyword}'"
+            
+
+
+def test_english_document_has_english_intro(tmp_path):
+    generate(out_dir=tmp_path)
+    content = (tmp_path / "en_customer_support.md").read_text(encoding="utf-8")
+    assert "This document applies to the General department." in content
+    manifest = json.loads((tmp_path / "manifest.json").read_text(encoding="utf-8"))
+    by_id = {entry["doc_id"]: entry for entry in manifest}
+    assert by_id["en_customer_support"]["language"] == "en"
+    assert by_id["ik_ise_alim_ve_oryantasyon"]["language"] == "tr"

@@ -14,7 +14,14 @@ FACTS_FILE = ROOT / "synthetic" / "facts.yaml"
 OUT_DIR = ROOT / "data" / "documents"
 
 DEPARTMENT_NAMES = {"genel": "Genel", "ik": "İK", "bt": "BT", "finans": "Finans"}
-
+INTRO = {
+    "tr": "Bu doküman {department} departmanı kapsamındadır.",
+    "en": "This document applies to the {department} department.",
+}
+DEPARTMENT_LABELS = {
+    "tr": DEPARTMENT_NAMES,
+    "en": {"genel": "General", "ik": "HR", "bt": "IT", "finans": "Finance"},
+}
 
 def load_data(path: Path) -> dict:
     with path.open(encoding="utf-8") as f:
@@ -36,6 +43,8 @@ def validate(data: dict) -> None:
             raise ValueError(f"{doc_id}: bilinmeyen departman '{doc['department']}'")
         if doc_id not in used_docs:
             raise ValueError(f"{doc_id}: hiç gerçeği yok")
+        if doc.get("language", "tr") not in INTRO:
+            raise ValueError(f"{doc_id}: bilinmeyen dil '{doc['language']}'")
 
 
 def render_document(doc: dict, facts: list[dict]) -> str:
@@ -43,10 +52,12 @@ def render_document(doc: dict, facts: list[dict]) -> str:
     for fact in facts:
         sections.setdefault(fact["section"], []).append(fact["text"])
 
+    language = doc.get("language", "tr")
+    department = DEPARTMENT_LABELS[language][doc["department"]]
     lines = [
         f"# {doc['title']}",
         "",
-        f"Bu doküman {DEPARTMENT_NAMES[doc['department']]} departmanı kapsamındadır.",
+        INTRO[language].format(department=department),
         "",
     ]
     for heading, texts in sections.items():
@@ -75,6 +86,7 @@ def generate(facts_file: Path = FACTS_FILE, out_dir: Path = OUT_DIR) -> list[dic
                 "file": path.name,
                 "title": doc["title"],
                 "department": doc["department"],
+                "language": doc.get("language", "tr"),
                 "external_llm_ok": doc["external_llm_ok"],
                 "fact_ids": [f["id"] for f in doc_facts],
             }

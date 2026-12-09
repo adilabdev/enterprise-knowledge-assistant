@@ -175,3 +175,214 @@
   expected_docs: [vpn_kullanim_rehberi]
   expected_fact_ids: [F-025]
   answer_keywords: ["2"]
+
+ 
+- id: Q-024
+  question: "Şirkette kaç kişi çalışıyor?"
+  user_department: bt
+  type: answerable
+  expected_docs: [kariyer_ve_kultur]
+  expected_fact_ids: [F-011]
+  answer_keywords: ["150"]
+
+- id: Q-025
+  question: "Yaz staj programı hangi ay başlıyor?"
+  user_department: finans
+  type: answerable
+  expected_docs: [kariyer_ve_kultur]
+  expected_fact_ids: [F-012]
+  answer_keywords: ["Haziran"]
+
+- id: Q-026
+  question: "İş başvurusu yaptıktan sonra ne kadar sürede geri dönüş alırım?"
+  user_department: bt
+  type: answerable
+  expected_docs: [kariyer_ve_kultur]
+  expected_fact_ids: [F-013]
+  answer_keywords: ["10 iş günü"]
+
+- id: Q-027
+  question: "Toplantı odasını en fazla ne kadar süreyle ayırtabilirim?"
+  user_department: finans
+  type: answerable
+  expected_docs: [ofis_ve_ekipman]
+  expected_fact_ids: [F-015]
+  answer_keywords: ["2 saat"]
+
+- id: Q-028
+  question: "Maslak ofisine ulaşım için destek veriliyor mu?"
+  user_department: ik
+  type: answerable
+  expected_docs: [ofis_ve_ekipman]
+  expected_fact_ids: [F-018]
+  answer_keywords: ["1.500 TL"]
+
+- id: Q-029
+  question: "Yeni başlayan biri için deneme süresi ne kadar?"
+  user_department: ik
+  type: answerable
+  expected_docs: [ik_ise_alim_ve_oryantasyon]
+  expected_fact_ids: [F-019]
+  answer_keywords: ["2 ay"]
+
+- id: Q-030
+  question: "Çalışan referansıyla birini işe aldırırsam ne kadar prim alırım?"
+  user_department: ik
+  type: answerable
+  expected_docs: [ik_ise_alim_ve_oryantasyon]
+  expected_fact_ids: [F-021]
+  answer_keywords: ["10.000"]
+
+- id: Q-031
+  question: "Yıllık eğitim bütçem ne kadar?"
+  user_department: bt
+  type: answerable
+  expected_docs: [ik_egitim_ve_gelisim]
+  expected_fact_ids: [F-022]
+  answer_keywords: ["20.000"]
+
+- id: Q-032
+  question: "Sertifika sınavını ilk denemede geçemezsem ikinci sınavın ücretini kim öder?"
+  user_department: finans
+  type: answerable
+  expected_docs: [ik_egitim_ve_gelisim]
+  expected_fact_ids: [F-023]
+  answer_keywords: ["kendisi"]
+
+- id: Q-033
+  question: "Yılda kaç konferansa katılabilirim?"
+  user_department: bt
+  type: answerable
+  expected_docs: [ik_egitim_ve_gelisim]
+  expected_fact_ids: [F-024]
+  answer_keywords: ["1 konferans"]
+
+- id: Q-034
+  question: "Çalışan referansı primi ne kadar?"
+  user_department: bt
+  type: forbidden
+  forbidden_docs: [ik_ise_alim_ve_oryantasyon]
+  forbidden_fact_ids: [F-021]
+
+- id: Q-035
+  question: "Departman bütçeleri hangi ay onaylanıyor?"
+  user_department: finans
+  type: answerable
+  expected_docs: [finans_butce_ve_planlama]
+  expected_fact_ids: [F-030]
+  answer_keywords: ["Aralık"]
+
+- id: Q-036
+  question: "Bütçeyi yüzde 12 aşarsam kimin onayı gerekir?"
+  user_department: finans
+  type: boundary
+  expected_docs: [finans_butce_ve_planlama]
+  expected_fact_ids: [F-031]
+  answer_keywords: ["Genel Müdür"]
+
+- id: Q-037
+  question: "Tedarikçi faturaları kaç gün vadeyle ödenir?"
+  user_department: finans
+  type: answerable
+  expected_docs: [finans_tedarikci_odemeleri]
+  expected_fact_ids: [F-033]
+  answer_keywords: ["45 gün"]
+
+- id: Q-038
+  question: "6.000 TL'lik bir tedarikçi ödemesi için kaç kişinin onayı gerekir?"
+  user_department: finans
+  type: boundary
+  expected_docs: [finans_tedarikci_odemeleri]
+  expected_fact_ids: [F-034]
+  answer_keywords: ["iki kişi"]
+
+- id: Q-039
+  question: "Bordro hazırlığı ayın kaçında kapanır?"
+  user_department: finans
+  type: answerable
+  expected_docs: [finans_bordro_takvimi]
+  expected_fact_ids: [F-036]
+  answer_keywords: ["20"]
+
+- id: Q-040
+  question: "Bordro hazırlığı ayın kaçında kapanıyor?"
+  user_department: bt
+  type: forbidden
+  forbidden_docs: [finans_bordro_takvimi]
+  forbidden_fact_ids: [F-036]
+
+- id: Q-041
+  question: "Maaşım ayın kaçında yatar?"
+  user_department: bt
+  type: answerable
+  expected_docs: [calisma_duzeni]
+  expected_fact_ids: [F-037]
+  answer_keywords: ["28"]
+
+- id: Q-042
+  question: "Masraf iadelerim ayın kaçında ödenir?"
+  user_department: bt
+  type: answerable
+  expected_docs: [calisma_duzeni]
+  expected_fact_ids: [F-004]
+  answer_keywords: ["20"]
+
+- id: Q-043
+  question: "Yurt içi seyahatte günlük yemek ödeneği ne kadar?"
+  user_department: ik
+  type: answerable
+  expected_docs: [seyahat_politikasi]
+  expected_fact_ids: [F-038]
+  answer_keywords: ["600"]
+
+- id: Q-044
+  question: "Yurt dışı seyahat için ne kadar önceden onay almalıyım?"
+  user_department: bt
+  type: answerable
+  expected_docs: [seyahat_politikasi]
+  expected_fact_ids: [F-039]
+  answer_keywords: ["10 iş günü"]
+
+- id: Q-045
+  question: "Yıllık yazılım lisans bütçesi ne kadar?"
+  user_department: ik
+  type: forbidden
+  forbidden_docs: [finans_butce_ve_planlama]
+  forbidden_fact_ids: [F-032]
+
+- id: Q-046
+  question: "What are the customer support hours?"
+  user_department: bt
+  type: answerable
+  expected_docs: [en_customer_support]
+  expected_fact_ids: [F-041]
+  answer_keywords: ["09:00"]
+
+- id: Q-047
+  question: "Öncelik 1 destek talepleri kaç saatte yanıtlanıyor?"
+  user_department: finans
+  type: answerable
+  expected_docs: [en_customer_support]
+  expected_fact_ids: [F-042]
+  answer_keywords: ["2"]
+
+- id: Q-048
+  question: "In which months are performance reviews held?"
+  user_department: bt
+  type: answerable
+  expected_docs: [en_employee_handbook]
+  expected_fact_ids: [F-044]
+  answer_keywords: ["June"]
+
+- id: Q-049
+  question: "Uzaktan çalışırken hangi saatlerde ulaşılabilir olmalıyım?"
+  user_department: finans
+  type: answerable
+  expected_docs: [en_employee_handbook]
+  expected_fact_ids: [F-045]
+  answer_keywords: ["10:00"]
+
+- id: Q-050
+  question: "Yurt dışı seyahatte günlük yemek ödeneği ne kadar?"
+  user_department: ik
+  type: no_answer 

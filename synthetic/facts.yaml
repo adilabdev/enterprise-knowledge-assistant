@@ -16,7 +16,7 @@ documents:
 
   ik_izin_politikasi:
     title: "İzin Politikası"
-    department: ik
+    department: genel
     external_llm_ok: false
 
   bt_guvenlik_politikasi:
@@ -51,7 +51,7 @@ documents:
 
   ik_egitim_ve_gelisim:
     title: "Eğitim ve Gelişim Politikası"
-    department: ik
+    department: genel
     external_llm_ok: false
   
   vpn_kullanim_rehberi:
@@ -63,6 +63,38 @@ documents:
     title: VPN Operasyon Prosedürü
     department: bt
     external_llm_ok: false
+
+  finans_butce_ve_planlama:
+    title: Bütçe ve Planlama Prosedürü
+    department: finans
+    external_llm_ok: false
+  
+  finans_tedarikci_odemeleri:
+    title: Tedarikçi Ödemeleri Prosedürü
+    department: finans
+    external_llm_ok: false
+  
+  finans_bordro_takvimi:
+    title: Bordro Takvimi
+    department: finans
+    external_llm_ok: false
+  
+  seyahat_politikasi:
+    title: Seyahat Politikası
+    department: genel
+    external_llm_ok: false
+  
+  en_customer_support:
+    title: Customer Support Overview
+    department: genel
+    external_llm_ok: true
+    language: en
+  
+  en_employee_handbook:
+    title: Employee Handbook Summary
+    department: genel
+    external_llm_ok: false
+    language: en
 
 
 facts:
@@ -206,4 +238,72 @@ facts:
     doc: bt_vpn_operasyonlari
     section: Hesap Kapatma
     text: İşten ayrılan çalışanın VPN hesabı son iş gününün 18:00'inde kapatılır.  
+  - id: F-030
+    doc: finans_butce_ve_planlama
+    section: Bütçe Takvimi
+    text: Departman bütçeleri her yıl Kasım ayında hazırlanır ve Aralık ayında Finans Direktörü tarafından onaylanır.
+  - id: F-031
+    doc: finans_butce_ve_planlama
+    section: Bütçe Aşımı
+    text: Onaylı bütçenin yüzde 10'dan fazla aşılması için Genel Müdür onayı gerekir.
+  - id: F-032
+    doc: finans_butce_ve_planlama
+    section: Yazılım Lisansları
+    text: Yazılım lisans harcamaları için ayrı bir bütçe kalemi tutulur ve yıllık lisans bütçesi 1.200.000 TL'dir.
+  - id: F-033
+    doc: finans_tedarikci_odemeleri
+    section: Ödeme Vadesi
+    text: Tedarikçi faturaları teslim tarihinden itibaren 45 gün vadeyle ödenir.
+  - id: F-034
+    doc: finans_tedarikci_odemeleri
+    section: İkili Onay
+    text: 5.000 TL üzerindeki tedarikçi ödemeleri iki kişi tarafından onaylanır.
+  - id: F-035
+    doc: finans_tedarikci_odemeleri
+    section: Yeni Tedarikçi
+    text: Yeni bir tedarikçiyle çalışmadan önce Finans departmanı vergi levhası ve imza sirküleri belgelerini kontrol eder.
+  - id: F-036
+    doc: finans_bordro_takvimi
+    section: Bordro Kapanışı
+    text: Bordro hazırlığı her ayın 20'sinde kapanır ve bu tarihten sonra yapılan değişiklikler bir sonraki aya yansıtılır.
+  - id: F-037
+    doc: calisma_duzeni
+    section: Maaş Günü
+    text: Maaşlar her ayın 28'inde ödenir, bu tarih hafta sonuna denk gelirse ödeme bir önceki iş günü yapılır.
+  - id: F-038
+    doc: seyahat_politikasi
+    section: Günlük Yemek Ödeneği
+    text: Yurt içi seyahatlerde günlük yemek ödeneği 600 TL'dir.
+  - id: F-039
+    doc: seyahat_politikasi
+    section: Yurt Dışı Seyahat
+    text: Yurt dışı seyahatler için en az 10 iş günü önceden yönetici onayı alınmalıdır.
+  - id: F-040
+    doc: seyahat_politikasi
+    section: Uçak Bileti
+    text: Uçak biletleri ekonomi sınıfından alınır.
+  - id: F-041
+    doc: en_customer_support
+    section: Support Hours
+    text: Customer support is available on weekdays from 09:00 to 17:00 Turkish time.
+  - id: F-042
+    doc: en_customer_support
+    section: Response Times
+    text: The support team responds to priority 1 tickets within 2 hours.
+  - id: F-043
+    doc: en_customer_support
+    section: Languages
+    text: Customer support is provided in Turkish and English.
+  - id: F-044
+    doc: en_employee_handbook
+    section: Performance Reviews
+    text: Performance reviews take place twice a year, in June and December.
+  - id: F-045
+    doc: en_employee_handbook
+    section: Remote Work
+    text: Employees who work remotely must be reachable between 10:00 and 16:00.
+  - id: F-046
+    doc: en_employee_handbook
+    section: Fire Drills
+    text: Fire drills are held every year in October and attendance is mandatory.
 
