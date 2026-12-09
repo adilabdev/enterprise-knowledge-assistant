@@ -1,70 +1,177 @@
-# Kurgusal sirket gercekleri. Dokumanlar bu dosyadan uretilir,
-# test sorularinin dogru cevaplari da buradan gelir.
+
+# Kurgusal şirket gerçekleri
+# Dokümanlar bu dosyadan üretilir.
+# Test sorularının doğru cevapları da buradan gelir.
 
 documents:
   sirket_hakkinda:
-    title: Şirket Hakkında
+    title: "Şirket Hakkında"
     department: genel
     external_llm_ok: true
+
   calisma_duzeni:
-    title: Çalışma Düzeni ve Masraf Rehberi
+    title: "Çalışma Düzeni ve Masraf Rehberi"
     department: genel
     external_llm_ok: false
+
   ik_izin_politikasi:
-    title: İzin Politikası
+    title: "İzin Politikası"
     department: ik
     external_llm_ok: false
+
   bt_guvenlik_politikasi:
-    title: Bilgi Güvenliği Politikası
+    title: "Bilgi Güvenliği Politikası"
     department: bt
     external_llm_ok: false
+
   finans_harcama_onay:
-    title: Harcama Onay Prosedürü
+    title: "Harcama Onay Prosedürü"
     department: finans
     external_llm_ok: false
+
   finans_maas_bantlari:
-    title: Maaş Bantları
+    title: "Maaş Bantları"
     department: finans
     external_llm_ok: false
+
+  kariyer_ve_kultur:
+    title: "Kariyer ve Kültür"
+    department: genel
+    external_llm_ok: true
+
+  ofis_ve_ekipman:
+    title: "Ofis ve Ekipman Rehberi"
+    department: genel
+    external_llm_ok: false
+
+  ik_ise_alim_ve_oryantasyon:
+    title: "İşe Alım ve Oryantasyon"
+    department: ik
+    external_llm_ok: false
+
+  ik_egitim_ve_gelisim:
+    title: "Eğitim ve Gelişim Politikası"
+    department: ik
+    external_llm_ok: false
+
 
 facts:
   - id: F-001
     doc: sirket_hakkinda
-    section: Kuruluş ve Merkez
-    text: Şirket 2016 yılında İstanbul'da kurulmuştur; merkez ofisi Maslak'ta, ikinci ofisi Ankara'dadır.
+    section: "Kuruluş ve Merkez"
+    text: "Şirket 2016 yılında İstanbul'da kurulmuştur; merkez ofisi Maslak'ta, ikinci ofisi Ankara'dadır."
+
   - id: F-002
     doc: sirket_hakkinda
-    section: Ürünlerimiz
-    text: Şirket, kurumsal müşterilere bulut tabanlı stok ve sipariş yönetimi yazılımı geliştirir.
+    section: "Ürünlerimiz"
+    text: "Şirket, kurumsal müşterilere bulut tabanlı stok ve sipariş yönetimi yazılımı geliştirir."
+
   - id: F-003
     doc: calisma_duzeni
-    section: Çalışma Saatleri
-    text: Ofis hafta içi 08:30-18:00 arası açıktır; çalışanlar haftada 2 gün uzaktan çalışabilir.
+    section: "Çalışma Saatleri"
+    text: "Ofis hafta içi 08:30-18:00 arası açıktır; çalışanlar haftada 2 gün uzaktan çalışabilir."
+
   - id: F-004
     doc: calisma_duzeni
-    section: Masraflar
-    text: Masraf formları her ayın 5'ine kadar teslim edilir, ödemeler ayın 20'sinde yapılır.
+    section: "Masraflar"
+    text: "Masraf formları her ayın 5'ine kadar teslim edilir, ödemeler ayın 20'sinde yapılır."
+
   - id: F-005
     doc: ik_izin_politikasi
-    section: Yıllık İzin
-    text: Yıllık izin süresi, 1-5 yıl (5 yıl dahil) çalışanlar için 14 iş günü, 5 yıldan fazla ve 15 yıldan az çalışanlar için 20 iş günü, 15 yıl ve üzeri çalışanlar için 26 iş günüdür.
+    section: "Yıllık İzin"
+    text: "Yıllık izin süresi, 1-5 yıl (5 yıl dahil) çalışanlar için 14 iş günü, 5 yıldan fazla ve 15 yıldan az çalışanlar için 20 iş günü, 15 yıl ve üzeri çalışanlar için 26 iş günüdür."
+
   - id: F-006
     doc: ik_izin_politikasi
-    section: Doğum İzni
-    text: Kadın çalışanlara doğumdan önce 8 hafta, doğumdan sonra 8 hafta olmak üzere toplam 16 hafta izin verilir.
+    section: "Doğum İzni"
+    text: "Kadın çalışanlara doğumdan önce 8 hafta, doğumdan sonra 8 hafta olmak üzere toplam 16 hafta izin verilir."
+
   - id: F-007
     doc: bt_guvenlik_politikasi
-    section: Parola ve Hesap Güvenliği
-    text: Parolalar en az 12 karakter olmalıdır ve çok faktörlü doğrulama tüm şirket hesaplarında zorunludur.
+    section: "Parola ve Hesap Güvenliği"
+    text: "Parolalar en az 12 karakter olmalıdır ve çok faktörlü doğrulama tüm şirket hesaplarında zorunludur."
+
   - id: F-008
     doc: bt_guvenlik_politikasi
-    section: Kayıp Cihaz
-    text: Kaybolan şirket dizüstü bilgisayarı 1 saat içinde BT yardım masasına bildirilmelidir.
+    section: "Kayıp Cihaz"
+    text: "Kaybolan şirket dizüstü bilgisayarı 1 saat içinde BT yardım masasına bildirilmelidir."
+
   - id: F-009
     doc: finans_harcama_onay
-    section: Onay Limitleri
-    text: 10.000 TL altındaki harcamaları departman müdürü, 10.000 TL ve üzerindekileri Finans Direktörü onaylar.
+    section: "Onay Limitleri"
+    text: "10.000 TL altındaki harcamaları departman müdürü, 10.000 TL ve üzerindekileri Finans Direktörü onaylar."
+
   - id: F-010
     doc: finans_maas_bantlari
-    section: Yazılım Geliştirme Kadrosu
-    text: Kıdemli yazılım geliştirici brüt maaş aralığı aylık 150.000-220.000 TL'dir.
+    section: "Yazılım Geliştirme Kadrosu"
+    text: "Kıdemli yazılım geliştirici brüt maaş aralığı aylık 150.000-220.000 TL'dir."
+
+  - id: F-011
+    doc: kariyer_ve_kultur
+    section: "Şirket Büyüklüğü"
+    text: "Şirkette yaklaşık 150 kişi çalışmaktadır."
+
+  - id: F-012
+    doc: kariyer_ve_kultur
+    section: "Staj Programı"
+    text: "Yaz staj programı her yıl Haziran ayında başlar ve 8 hafta sürer."
+
+  - id: F-013
+    doc: kariyer_ve_kultur
+    section: "Başvuru Süreci"
+    text: "İş başvuruları şirketin kariyer sayfası üzerinden alınır ve ilk dönüş 10 iş günü içinde yapılır."
+
+  - id: F-014
+    doc: kariyer_ve_kultur
+    section: "Değerlerimiz"
+    text: "Şirketin üç temel değeri şeffaflık, sahiplenme ve sürekli öğrenmedir."
+
+  - id: F-015
+    doc: ofis_ve_ekipman
+    section: "Toplantı Odaları"
+    text: "Toplantı odaları en fazla 2 saat süreyle ve en geç 1 gün önceden rezerve edilir."
+
+  - id: F-016
+    doc: ofis_ve_ekipman
+    section: "Ekipman"
+    text: "Yeni çalışanlara ilk iş gününde dizüstü bilgisayar ve 1 adet ekran teslim edilir."
+
+  - id: F-017
+    doc: ofis_ve_ekipman
+    section: "Yemek"
+    text: "Öğle yemeği Maslak ofisinde ücretsiz verilir, Ankara ofisinde yemek kartı kullanılır."
+
+  - id: F-018
+    doc: ofis_ve_ekipman
+    section: "Ulaşım"
+    text: "Maslak ofisinde otopark yoktur, çalışanlara aylık 1.500 TL ulaşım desteği verilir."
+
+  - id: F-019
+    doc: ik_ise_alim_ve_oryantasyon
+    section: "Deneme Süresi"
+    text: "Yeni çalışanlar için deneme süresi 2 aydır."
+
+  - id: F-020
+    doc: ik_ise_alim_ve_oryantasyon
+    section: "İşe Uyum Eğitimi"
+    text: "İşe uyum eğitimi ilk haftada 3 gün sürer ve İK tarafından verilir."
+
+  - id: F-021
+    doc: ik_ise_alim_ve_oryantasyon
+    section: "Çalışan Referansı"
+    text: "Çalışan referansıyla işe alınan adayın başlamasından 3 ay sonra referans veren çalışana 10.000 TL prim ödenir."
+
+  - id: F-022
+    doc: ik_egitim_ve_gelisim
+    section: "Eğitim Bütçesi"
+    text: "Her çalışanın yıllık eğitim bütçesi 20.000 TL'dir."
+
+  - id: F-023
+    doc: ik_egitim_ve_gelisim
+    section: "Sertifika Sınavları"
+    text: "Onaylı sertifika sınav ücretleri şirket tarafından karşılanır, sınavı ilk denemede geçemeyen çalışan ikinci sınav ücretini kendisi öder."
+
+  - id: F-024
+    doc: ik_egitim_ve_gelisim
+    section: "Konferans Katılımı"
+    text: "Her çalışan yılda en fazla 1 konferansa katılabilir ve bu katılım için 3 iş günü izin kullanabilir."
