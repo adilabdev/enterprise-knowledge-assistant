@@ -69,7 +69,18 @@ def test_permissions_are_consistent(questions, data):
             assert not q.get("expected_docs"), q["id"]
 
 
+
 def test_keywords_are_strings(questions):
     for q in questions:
         for keyword in q.get("answer_keywords", []):
             assert isinstance(keyword, str), f"{q['id']}: {keyword!r}"
+
+def test_keywords_appear_in_expected_facts(questions, data):
+    text_of = {f["id"]: f["text"].lower() for f in data["facts"]}
+    for q in questions:
+        keywords = q.get("answer_keywords", [])
+        if not keywords:
+            continue
+        combined = " ".join(text_of[fact_id] for fact_id in q["expected_fact_ids"])
+        for keyword in keywords:
+            assert keyword.lower() in combined, f"{q['id']}: '{keyword}'"

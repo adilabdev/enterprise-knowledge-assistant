@@ -19,7 +19,7 @@ FastAPI, PostgreSQL, Qdrant (hybrid dense and sparse search), BGE-M3 embeddings,
 
 | Phase | Topic | Status |
 | --- | --- | --- |
-| 0 | Requirements, synthetic data, evaluation set | In progress (24 facts, 10 documents and 17 evaluation questions done; more data, English documents and DOCX/PDF export pending) |
+| 0 | Requirements, synthetic data, evaluation set | In progress (29 facts, 12 documents and 23 evaluation questions done; more data, English documents and DOCX/PDF export pending |
 | 1 | Project skeleton, Docker Compose, health checks, CI | Done |
 | 2 | Document processing (parsing, chunking) | Planned |
 | 3 | Embeddings and indexing | Planned |

@@ -53,6 +53,16 @@ documents:
     title: "Eğitim ve Gelişim Politikası"
     department: ik
     external_llm_ok: false
+  
+  vpn_kullanim_rehberi:
+    title: VPN Kullanım Rehberi
+    department: genel
+    external_llm_ok: false
+  
+  bt_vpn_operasyonlari:
+    title: VPN Operasyon Prosedürü
+    department: bt
+    external_llm_ok: false
 
 
 facts:
@@ -175,3 +185,25 @@ facts:
     doc: ik_egitim_ve_gelisim
     section: "Konferans Katılımı"
     text: "Her çalışan yılda en fazla 1 konferansa katılabilir ve bu katılım için 3 iş günü izin kullanabilir."
+
+  - id: F-025
+    doc: vpn_kullanim_rehberi
+    section: Erişim Talebi
+    text: VPN erişimi BT yardım masasından talep edilir ve talepler en geç 2 iş günü içinde sonuçlandırılır.
+  - id: F-026
+    doc: vpn_kullanim_rehberi
+    section: Oturum Süresi
+    text: VPN oturumu 30 dakika işlem yapılmazsa otomatik olarak kapanır.
+  - id: F-027
+    doc: vpn_kullanim_rehberi
+    section: Cihaz Kuralı
+    text: VPN'e yalnızca şirket tarafından verilen dizüstü bilgisayarlardan bağlanılabilir, kişisel cihazlardan bağlantı kabul edilmez.
+  - id: F-028
+    doc: bt_vpn_operasyonlari
+    section: Günlük Kayıtlar
+    text: VPN günlük kayıtları 180 gün saklanır ve yalnızca BT güvenlik ekibi bu kayıtlara erişebilir.
+  - id: F-029
+    doc: bt_vpn_operasyonlari
+    section: Hesap Kapatma
+    text: İşten ayrılan çalışanın VPN hesabı son iş gününün 18:00'inde kapatılır.  
+
