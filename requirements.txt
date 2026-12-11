@@ -5,3 +5,5 @@ psycopg[binary]
 httpx
 pytest
 pyyaml
+python-docx
+reportlab
