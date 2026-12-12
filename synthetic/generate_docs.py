@@ -6,6 +6,7 @@ Dokümanlar gerçeklerden üretilir; böylece "doğru cevap" her zaman bilinir.
 """
 import json
 from pathlib import Path
+from synthetic.filler import closing_sections, filler_paragraph, intro_sections
 
 import yaml
 
@@ -60,10 +61,17 @@ def render_document(doc: dict, facts: list[dict]) -> str:
         INTRO[language].format(department=department),
         "",
     ]
+    language = doc.get("language", "tr")
+    title = doc["title"]
+    for heading, text in intro_sections(title, language):
+        lines += [f"## {heading}", "", text, ""]
     for heading, texts in sections.items():
-        lines += [f"## {heading}", ""]
+        lines += [f"## {heading}", "", filler_paragraph(title, heading, "before", language), ""]
         for text in texts:
             lines += [text, ""]
+        lines += [filler_paragraph(title, heading, "after", language), ""]
+    for heading, text in closing_sections(title, language):
+        lines += [f"## {heading}", "", text, ""]
     return "\n".join(lines)
 
 
