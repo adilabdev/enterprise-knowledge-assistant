@@ -25,7 +25,9 @@ FastAPI, PostgreSQL, Qdrant (hybrid dense and sparse search), BGE-M3 embeddings,
 - PDF cleaning: repeated header and page-number removal, conservative line reflow
 - Ingestion pipeline with manifest metadata (department, language, external_llm_ok); documents without metadata are rejected (fail closed)
 - Chunking: paragraph/sentence based, 1-sentence overlap for PDF, short PDF chunks merged, metadata carried to every chunk |
-| 3 | Embeddings and indexing | Planned |
+| 3 | Embeddings and indexing | Planned ->
+- Embedding spike: BGE-M3 (FlagEmbedding) runs on CPU, ~0.7 s per chunk; GPU not needed at this scale
+- Heavy ML dependencies live in requirements-ml.txt (local only, not installed in CI)|
 | 4 | Retrieval (hybrid search) | Planned |
 | 5 | Reranking | Planned |
 | 6 | Answer generation with citations | Planned |
