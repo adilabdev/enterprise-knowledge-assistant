@@ -37,7 +37,7 @@ def remove_repeated_headers(doc, zone=10, min_ratio=0.5):
         text = "\n".join(kept)
         if text.strip():
             cleaned.append(replace(section, text=text))
-    return ParsedDocument(doc_id=doc.doc_id, file_type=doc.file_type, sections=cleaned)
+    return replace(doc, sections=cleaned)
 def join_broken_lines(text):
     paragraphs = []
     for line in text.split("\n"):
@@ -53,4 +53,4 @@ def reflow_pdf(doc):
     if doc.file_type != "pdf":
         return doc
     sections = [replace(section, text=join_broken_lines(section.text)) for section in doc.sections]
-    return ParsedDocument(doc_id=doc.doc_id, file_type=doc.file_type, sections=sections)
+    return replace(doc, sections=sections)
