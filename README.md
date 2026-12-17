@@ -22,8 +22,8 @@ FastAPI, PostgreSQL, Qdrant (hybrid dense and sparse search), BGE-M3 embeddings,
 | 0 | Synthetic data + evaluation questions | Done (46 facts, 18 documents, 50 evaluation questions) |
 | 1 | Project skeleton, Docker Compose, health checks, CI | Done |
 | 2 | Document processing (parsers, cleaning, metadata, chunking) | Done |
-| 3 | Embeddings and indexing | In progress (indexer done) |
-| 4 | Retrieval (hybrid search) | Planned |
+| 3 | Embeddings and indexing | Done |
+| 4 | Retrieval (hybrid search) | In progress (hybrid search with department filter) |
 | 5 | Reranking | Planned |
 | 6 | Answer generation with citations | Planned |
 | 7 | Automatic evaluation | Planned |
@@ -101,6 +101,7 @@ The first command writes Markdown documents and a `manifest.json` to `data/docum
 ## Indexing
 
 Chunks are embedded with BGE-M3 (dense and sparse vectors) and written to Qdrant with a payload that holds the department, language and `external_llm_ok` flag. Point IDs are derived from chunk IDs, and re-indexing a document replaces its old chunks, so running the indexer twice never creates duplicates.
+Search is hybrid: dense and sparse results are fused with Reciprocal Rank Fusion. The department filter (the user's own department plus the open `genel` department) is applied inside Qdrant, never after retrieval, so forbidden chunks are never fetched.
 
 ## Evaluation set
 
