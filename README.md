@@ -2,7 +2,7 @@
 
 A RAG assistant that answers questions about company documents and cites its sources. It is built step by step as a learning project, from design to production, with department-based access control.
 
-> Status: work in progress. The synthetic data pipeline and the evaluation question set are ready; document processing and retrieval are next.
+> Status: work in progress. Synthetic data, document processing (parsing, cleaning, chunking) and the Qdrant indexer are in place; hybrid search is next.
 
 ## Goals
 
@@ -21,13 +21,8 @@ FastAPI, PostgreSQL, Qdrant (hybrid dense and sparse search), BGE-M3 embeddings,
 | --- | --- | --- |
 | 0 | Synthetic data + evaluation questions | Done (46 facts, 18 documents, 50 evaluation questions) |
 | 1 | Project skeleton, Docker Compose, health checks, CI | Done |
-| 2 | - Document parsers: Markdown, DOCX, PDF (structured sections with page numbers)
-- PDF cleaning: repeated header and page-number removal, conservative line reflow
-- Ingestion pipeline with manifest metadata (department, language, external_llm_ok); documents without metadata are rejected (fail closed)
-- Chunking: paragraph/sentence based, 1-sentence overlap for PDF, short PDF chunks merged, metadata carried to every chunk |
-| 3 | Embeddings and indexing | Planned ->
-- Embedding spike: BGE-M3 (FlagEmbedding) runs on CPU, ~0.7 s per chunk; GPU not needed at this scale
-- Heavy ML dependencies live in requirements-ml.txt (local only, not installed in CI)|
+| 2 | Document processing (parsers, cleaning, metadata, chunking) | Done |
+| 3 | Embeddings and indexing | In progress (indexer done) |
 | 4 | Retrieval (hybrid search) | Planned |
 | 5 | Reranking | Planned |
 | 6 | Answer generation with citations | Planned |
@@ -40,9 +35,13 @@ FastAPI, PostgreSQL, Qdrant (hybrid dense and sparse search), BGE-M3 embeddings,
 ## Project structure
 
 ```
-app/          application code (api, ingestion, retrieval, generation)
-synthetic/    fictional company facts and the document generator
+app/
+  ingestion/  parsers, cleaning, metadata, chunking
+  retrieval/  embedders and the Qdrant indexer
+  api/, main.py, config.py
+synthetic/    fictional company facts, document generator, template filler
 eval/         evaluation questions
+tools/        local helper scripts (inspect chunks, embedding spike, index corpus)
 tests/        automated tests
 docs/         scope and technical decisions
 data/         generated documents (not tracked by Git)
@@ -65,17 +64,43 @@ uvicorn app.main:app --reload
 
 Change the password in `.env` before starting. Then open http://127.0.0.1:8000/health, /health/ready and /docs.
 
-The tests do not need Docker: database checks are replaced with fakes.
+The tests need no Docker, no model and no running Qdrant: database checks are replaced with fakes, and the indexer is tested with an in-memory Qdrant and a fake embedder.
+
+## Local ML setup (optional, needed to index with the real model)
+
+Heavy dependencies live in `requirements-ml.txt` and are not installed in CI.
+
+```
+pip install -r requirements-ml.txt
+docker compose up -d qdrant
+python -m synthetic.generate_docs
+python -m tools.index_corpus
+```
+
+The first run downloads BGE-M3 (about 3 GB). It runs on CPU at roughly 0.7 s per chunk, so a GPU is not needed at this scale. The Qdrant dashboard is at http://127.0.0.1:6333/dashboard.
 
 ## Synthetic data
 
-All data is fictional. The company facts live in `synthetic/facts.yaml`. Documents are generated from those facts, so the correct answer to any test question is always known.
+All data is fictional. The company facts live in `synthetic/facts.yaml`. Documents are generated from those facts, so the correct answer to any test question is always known. Template filler text (no numbers, no real names) is added around the facts so that documents look more like real policies.
 
 ```
-python synthetic/generate_docs.py
+python -m synthetic.generate_docs
+python synthetic/export_formats.py
 ```
 
-This writes Markdown documents and a `manifest.json` to `data/documents/`. Each manifest entry records the document's department and whether it may be sent to an external LLM. To change a document, edit the fact and run the generator again.
+The first command writes Markdown documents and a `manifest.json` to `data/documents/`. Each manifest entry records the document's department, language and whether it may be sent to an external LLM. The second command exports DOCX and PDF copies to `data/formats/`. To change a document, edit the fact and run the generator again.
+
+## Document processing
+
+- Parsers for Markdown, DOCX and PDF produce structured sections (heading, text, page number).
+- PDF cleaning removes repeated page headers and page numbers (the first page is kept intact so the title survives) and conservatively joins broken lines.
+- The ingestion pipeline attaches department, language and `external_llm_ok` from the manifest. Documents without metadata are rejected (fail closed).
+- Chunking is paragraph and sentence based, with a one-sentence overlap for PDF; short PDF chunks are merged and long unpunctuated text is split. Every chunk carries the metadata of its document.
+- `data/wild/` is an optional, Git-ignored local folder used to stress-test the parsers with real-world PDFs. It is never committed.
+
+## Indexing
+
+Chunks are embedded with BGE-M3 (dense and sparse vectors) and written to Qdrant with a payload that holds the department, language and `external_llm_ok` flag. Point IDs are derived from chunk IDs, and re-indexing a document replaces its old chunks, so running the indexer twice never creates duplicates.
 
 ## Evaluation set
 
@@ -94,3 +119,4 @@ This writes Markdown documents and a `manifest.json` to `data/documents/`. Each 
 
 - If `Activate.ps1` is blocked, run `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`.
 - Low disk space on `C:`: before the first `docker compose up`, move Docker's disk image to another drive (Docker Desktop > Settings > Resources > Advanced > Disk image location).
+- The BGE-M3 model is cached under `C:\Users\<you>\.cache\huggingface` (about 5 GB).

@@ -8,3 +8,4 @@ pyyaml
 python-docx
 reportlab
 pypdf
+qdrant-client
