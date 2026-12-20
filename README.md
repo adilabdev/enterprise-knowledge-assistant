@@ -121,3 +121,10 @@ Search is hybrid: dense and sparse results are fused with Reciprocal Rank Fusion
 - If `Activate.ps1` is blocked, run `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`.
 - Low disk space on `C:`: before the first `docker compose up`, move Docker's disk image to another drive (Docker Desktop > Settings > Resources > Advanced > Disk image location).
 - The BGE-M3 model is cached under `C:\Users\<you>\.cache\huggingface` (about 5 GB).
+
+
+## Retrieval evaluation
+
+`python -m tools.eval_retrieval` runs all questions in `eval/questions.yaml` against the real index and reports hit@k and MRR (by question type) and permission leakage. It exits with code 1 if any forbidden content is returned.
+
+Baseline (synthetic corpus, 118 chunks, 50 questions): answerable fact hit@1 0.92, hit@3 1.0; boundary 1.0; leakage 0. These numbers come from a small, easy synthetic set and are a regression baseline, not a quality claim. RRF scores cannot separate unanswerable questions (a no-answer question scored 1.0), so a reranker score is needed for refusals (Phase 5).
