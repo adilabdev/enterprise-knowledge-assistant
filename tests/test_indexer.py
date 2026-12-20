@@ -5,8 +5,9 @@ from app.ingestion.chunking import chunk_corpus
 from app.ingestion.models import Chunk
 from app.ingestion.pipeline import load_corpus
 from app.retrieval.embedder import FakeEmbedder
-from app.retrieval.indexer import count_by_department, index_chunks, point_id
+from app.retrieval.indexer import count_by_department, ensure_collection, index_chunks, point_id
 from synthetic.generate_docs import generate
+from types import SimpleNamespace
 
 NAME = "test_docs"
 
@@ -98,3 +99,44 @@ def test_count_by_department(client):
     chunks = [make_chunk("a", 0, department="ik"), make_chunk("a", 1, department="ik"), make_chunk("b", 0, department="bt")]
     index_chunks(client, NAME, chunks, FakeEmbedder())
     assert count_by_department(client, NAME) == {"genel": 0, "ik": 2, "bt": 1, "finans": 0}
+    
+    
+
+class FakeClient:
+    def __init__(self, exists, schema):
+        self.exists = exists
+        self.schema = schema
+        self.created = []
+        self.indexed = []
+
+    def collection_exists(self, name):
+        return self.exists
+
+    def create_collection(self, **kwargs):
+        self.created.append(kwargs["collection_name"])
+
+    def get_collection(self, name):
+        return SimpleNamespace(payload_schema=self.schema)
+
+    def create_payload_index(self, name, field, schema):
+        self.indexed.append(field)
+
+
+def test_existing_collection_without_indexes_gets_the_missing_indexes():
+    fake = FakeClient(exists=True, schema={})
+    ensure_collection(fake, "documents", 1024)
+    assert fake.created == []
+    assert sorted(fake.indexed) == ["department", "doc_id"]
+
+
+def test_existing_collection_with_all_indexes_is_left_alone():
+    fake = FakeClient(exists=True, schema={"department": object(), "doc_id": object()})
+    ensure_collection(fake, "documents", 1024)
+    assert fake.created == [] and fake.indexed == []
+
+
+def test_missing_collection_is_created_with_indexes():
+    fake = FakeClient(exists=False, schema={})
+    ensure_collection(fake, "documents", 1024)
+    assert fake.created == ["documents"]
+    assert sorted(fake.indexed) == ["department", "doc_id"]

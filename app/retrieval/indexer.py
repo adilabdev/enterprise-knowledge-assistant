@@ -17,17 +17,24 @@ def embedding_text(chunk):
     return chunk.text
 
 
-def ensure_collection(client, name, dense_dim):
-    if client.collection_exists(name):
-        return
-    client.create_collection(
-        collection_name=name,
-        vectors_config={DENSE: models.VectorParams(size=dense_dim, distance=models.Distance.COSINE)},
-        sparse_vectors_config={SPARSE: models.SparseVectorParams()},
-    )
-    client.create_payload_index(name, "department", models.PayloadSchemaType.KEYWORD)
-    client.create_payload_index(name, "doc_id", models.PayloadSchemaType.KEYWORD)
+PAYLOAD_INDEXES = {
+    "department": models.PayloadSchemaType.KEYWORD,
+    "doc_id": models.PayloadSchemaType.KEYWORD,
+}
 
+
+def ensure_collection(client, name, dense_dim):
+    if not client.collection_exists(name):
+        client.create_collection(
+            collection_name=name,
+            vectors_config={DENSE: models.VectorParams(size=dense_dim, distance=models.Distance.COSINE)},
+            sparse_vectors_config={SPARSE: models.SparseVectorParams()},
+        )
+    existing = client.get_collection(name).payload_schema or {}
+    for field, schema in PAYLOAD_INDEXES.items():
+        if field not in existing:
+            client.create_payload_index(name, field, schema)
+            
 
 def delete_documents(client, name, doc_ids):
     client.delete(

@@ -23,7 +23,7 @@ FastAPI, PostgreSQL, Qdrant (hybrid dense and sparse search), BGE-M3 embeddings,
 | 1 | Project skeleton, Docker Compose, health checks, CI | Done |
 | 2 | Document processing (parsers, cleaning, metadata, chunking) | Done |
 | 3 | Embeddings and indexing | Done |
-| 4 | Retrieval (hybrid search) | In progress (hybrid search with department filter) |
+| 4 | Retrieval (hybrid search) | Done (dense + sparse search with RRF fusion; department filter applied inside Qdrant; automated evaluation comes in Phase 7) |
 | 5 | Reranking | Planned |
 | 6 | Answer generation with citations | Planned |
 | 7 | Automatic evaluation | Planned |
