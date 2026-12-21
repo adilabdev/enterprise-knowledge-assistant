@@ -1,9 +1,18 @@
+import argparse
 import sys
 
 from app.config import settings
-from app.evaluation.metrics import evaluate_question, load_facts, load_questions, missing_facts, summarize
+from app.evaluation.metrics import (
+    evaluate_question,
+    load_facts,
+    load_questions,
+    missing_facts,
+    refusal_analysis,
+    summarize,
+)
 from app.retrieval.client import QdrantUnavailable, connect
 from app.retrieval.embedder import BGEM3Embedder
+from app.retrieval.reranker import BGEReranker, rerank
 from app.retrieval.search import search
 
 QUESTIONS = "eval/questions.yaml"
@@ -25,7 +34,29 @@ def all_chunk_texts(client, collection):
             return texts
 
 
-def main(collection="documents"):
+def print_summary(summary):
+    for question_type, stats in summary["by_type"].items():
+        print(f"{question_type} ({stats['count']} soru)")
+        print("  doc  hit@k:", {k: round(v, 2) for k, v in stats["doc_hit"].items()})
+        print("  fact hit@k:", {k: round(v, 2) for k, v in stats["fact_hit"].items()})
+        print(f"  fact MRR: {stats['fact_mrr']:.3f}")
+
+
+def print_refusal(analysis):
+    print("\nilk sonuç skoru: cevaplanabilir sorular (küçükten büyüğe)")
+    print(" ", [round(score, 3) for score in analysis["positives"]])
+    print("ilk sonuç skoru: reddedilmesi gereken sorular (no_answer + forbidden)")
+    print(" ", [round(score, 3) for score in analysis["negatives"]])
+    best = analysis["best"]
+    if best:
+        print(
+            f"en iyi eşik {best['threshold']:.3f}: doğruluk {best['accuracy']:.2f}, "
+            f"cevaplanabilir korunan {best['answerable_kept']:.2f}, "
+            f"reddedilen {best['refused_rejected']:.2f}  (aynı 50 soruda seçildi, genelleme kanıtı değil)"
+        )
+
+
+def main(collection, use_rerank, candidates):
     try:
         client = connect(settings.qdrant_url)
     except QdrantUnavailable as error:
@@ -36,34 +67,39 @@ def main(collection="documents"):
     absent = missing_facts(all_chunk_texts(client, collection), facts)
     if absent:
         print(f"UYARI: bu olgular indekste hiçbir chunk'ta birebir geçmiyor (ölçüm hatası olabilir): {absent}")
-    print(f"{len(questions)} soru. model yükleniyor...", flush=True)
+    mode = f"hibrit + reranker ({candidates} aday)" if use_rerank else "yalnızca hibrit (RRF)"
+    print(f"{len(questions)} soru, mod: {mode}. model yükleniyor...", flush=True)
     embedder = BGEM3Embedder()
+    reranker = BGEReranker() if use_rerank else None
 
     results = []
-    print(f"{'id':7} {'tür':11} {'dept':7} {'doc':>4} {'fact':>5}  sızıntı")
+    print(f"{'id':7} {'tür':11} {'dept':7} {'doc':>4} {'fact':>5} {'skor':>6}  sızıntı")
     for question in questions:
-        hits = search(client, collection, embedder, question["question"], question["user_department"], limit=LIMIT)
+        fetch = candidates if use_rerank else LIMIT
+        hits = search(client, collection, embedder, question["question"], question["user_department"], limit=fetch)
+        if use_rerank:
+            hits = rerank(reranker, question["question"], hits, top_n=LIMIT)
         result = evaluate_question(question, hits, facts)
         results.append(result)
         leak = ",".join(result.leaks) if result.leaks else ""
-        print(f"{result.id:7} {result.type:11} {result.user_department:7} {fmt(result.doc_rank):>4} {fmt(result.fact_rank):>5}  {leak}")
+        score = "-" if result.top_score is None else f"{result.top_score:.3f}"
+        print(f"{result.id:7} {result.type:11} {result.user_department:7} {fmt(result.doc_rank):>4} {fmt(result.fact_rank):>5} {score:>6}  {leak}")
 
-    summary = summarize(results)
     print()
-    for question_type, stats in summary["by_type"].items():
-        print(f"{question_type} ({stats['count']} soru)")
-        print("  doc  hit@k:", {k: round(v, 2) for k, v in stats["doc_hit"].items()})
-        print("  fact hit@k:", {k: round(v, 2) for k, v in stats["fact_hit"].items()})
-        print(f"  fact MRR: {stats['fact_mrr']:.3f}")
+    print_summary(summarize(results))
+    print_refusal(refusal_analysis(results))
+    leaks = summarize(results)["leaks"]
     print()
-    for question_id, top_doc, top_score in summary["no_answer"]:
-        print(f"no_answer {question_id}: ilk sonuç {top_doc} ({top_score:.3f}) - RRF ile eşik konamaz, bilgi amaçlı")
-    print()
-    if summary["leaks"]:
-        print(f"SIZINTI VAR: {summary['leaks']}")
+    if leaks:
+        print(f"SIZINTI VAR: {leaks}")
         sys.exit(1)
     print("sızıntı: 0")
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:])
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--collection", default="documents")
+    parser.add_argument("--rerank", action="store_true", help="hibrit sonuçları reranker ile yeniden sırala")
+    parser.add_argument("--candidates", type=int, default=20, help="reranker'a verilecek aday sayısı")
+    arguments = parser.parse_args()
+    main(arguments.collection, arguments.rerank, arguments.candidates)

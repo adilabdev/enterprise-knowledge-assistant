@@ -130,3 +130,37 @@ def missing_facts(chunk_texts, facts):
         for fact_id, text in facts.items()
         if not any(normalize(text) in chunk for chunk in haystack)
     )
+    
+    
+REFUSAL_TYPES = ("no_answer", "forbidden")
+
+
+def best_threshold(positives, negatives):
+    if not positives or not negatives:
+        return None
+    scores = sorted(set(positives + negatives))
+    candidates = [scores[0] - 1e-9, scores[-1] + 1e-9]
+    candidates += [(low + high) / 2 for low, high in zip(scores, scores[1:])]
+    best = None
+    for threshold in candidates:
+        accepted = sum(1 for score in positives if score >= threshold)
+        rejected = sum(1 for score in negatives if score < threshold)
+        accuracy = (accepted + rejected) / (len(positives) + len(negatives))
+        if best is None or accuracy > best["accuracy"]:
+            best = {
+                "threshold": threshold,
+                "accuracy": accuracy,
+                "answerable_kept": accepted / len(positives),
+                "refused_rejected": rejected / len(negatives),
+            }
+    return best
+
+
+def refusal_analysis(results):
+    positives = [r.top_score for r in results if r.type in RANKED_TYPES and r.top_score is not None]
+    negatives = [r.top_score for r in results if r.type in REFUSAL_TYPES and r.top_score is not None]
+    return {
+        "positives": sorted(positives),
+        "negatives": sorted(negatives),
+        "best": best_threshold(positives, negatives),
+    }

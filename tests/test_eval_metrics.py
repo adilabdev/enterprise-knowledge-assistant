@@ -1,11 +1,13 @@
 import pytest
 
 from app.evaluation.metrics import (
+    best_threshold,
     evaluate_question,
     hit_rate,
     mean_reciprocal_rank,
     missing_facts,
     normalize,
+    refusal_analysis,
     summarize,
 )
 from app.retrieval.search import Hit
@@ -104,3 +106,36 @@ def test_summarize_groups_by_type_and_collects_leaks():
 def test_missing_facts_reports_facts_not_present_in_any_chunk():
     chunks = ["Giriş. Yıllık izin 20 iş günüdür. Son."]
     assert missing_facts(chunks, FACTS) == ["F-2"]
+    
+
+
+def test_best_threshold_separates_clean_groups():
+    best = best_threshold([0.8, 0.9, 0.7], [0.1, 0.2])
+    assert best["accuracy"] == 1.0
+    assert 0.2 < best["threshold"] <= 0.7
+    assert best["answerable_kept"] == 1.0
+    assert best["refused_rejected"] == 1.0
+
+
+def test_best_threshold_reports_overlap_honestly():
+    best = best_threshold([0.9, 0.3], [0.8, 0.1])
+    assert best["accuracy"] < 1.0
+
+
+def test_best_threshold_needs_both_groups():
+    assert best_threshold([0.5], []) is None
+    assert best_threshold([], [0.5]) is None
+
+
+def test_refusal_analysis_treats_forbidden_and_no_answer_as_should_refuse():
+    hits = [make_hit("ik_izin", "Yıllık izin 20 iş günüdür.", "ik", 0.9)]
+    low = [make_hit("x", "y", "genel", 0.1)]
+    results = [
+        evaluate_question(question(id="Q-1", expected_docs=["ik_izin"]), hits, FACTS),
+        evaluate_question(question(id="Q-2", type="no_answer"), low, FACTS),
+        evaluate_question(question(id="Q-3", type="forbidden"), low, FACTS),
+    ]
+    analysis = refusal_analysis(results)
+    assert analysis["positives"] == [0.9]
+    assert analysis["negatives"] == [0.1, 0.1]
+    assert analysis["best"]["accuracy"] == 1.0
