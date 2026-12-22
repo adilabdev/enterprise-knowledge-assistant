@@ -24,7 +24,7 @@ FastAPI, PostgreSQL, Qdrant (hybrid dense and sparse search), BGE-M3 embeddings,
 | 2 | Document processing (parsers, cleaning, metadata, chunking) | Done |
 | 3 | Embeddings and indexing | Done |
 | 4 | Retrieval (hybrid search) | Done (dense + sparse search with RRF fusion; department filter applied inside Qdrant; automated evaluation comes in Phase 7) |
-| 5 | Reranking | Planned |
+| 5 | Reranking | Done (bge-reranker-v2-m3 over top 5 hybrid candidates; CPU latency is about 2 s per candidate, to be optimized in Phase 8) |
 | 6 | Answer generation with citations | Planned |
 | 7 | Automatic evaluation | Planned |
 | 8 | API and UI | Planned |
