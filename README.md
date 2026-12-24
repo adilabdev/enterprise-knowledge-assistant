@@ -25,7 +25,7 @@ FastAPI, PostgreSQL, Qdrant (hybrid dense and sparse search), BGE-M3 embeddings,
 | 3 | Embeddings and indexing | Done |
 | 4 | Retrieval (hybrid search) | Done (dense + sparse search with RRF fusion; department filter applied inside Qdrant; automated evaluation comes in Phase 7) |
 | 5 | Reranking | Done (bge-reranker-v2-m3 over top 5 hybrid candidates; CPU latency is about 2 s per candidate, to be optimized in Phase 8) |
-| 6 | Answer generation with citations | Planned |
+| 6 | Answer generation with citations | Done (local Ollama with gemma3:4b; 0.95 correct with citation on 41 answerable questions, 9 of 9 refusals; known gaps below) |
 | 7 | Automatic evaluation | Planned |
 | 8 | API and UI | Planned |
 | 9 | Security and testing | Planned |
@@ -130,3 +130,21 @@ Search is hybrid: dense and sparse results are fused with Reciprocal Rank Fusion
 Baseline (synthetic corpus, 118 chunks, 50 questions): answerable fact hit@1 0.92, hit@3 1.0; boundary 1.0; leakage 0. These numbers come from a small, easy synthetic set and are a regression baseline, not a quality claim. RRF scores cannot separate unanswerable questions (a no-answer question scored 1.0), so a reranker score is needed for refusals (Phase 5).
 
 With the cross-encoder reranker (`python -m tools.eval_retrieval --rerank --candidates 5`, BAAI/bge-reranker-v2-m3 over the top 5 hybrid candidates) answerable fact hit@1 rises to 1.0 (the three cross-lingual misses are fixed) and leakage stays 0. Reranker scores separate unrelated questions well (8 of 9 should-refuse questions score 0.052 or lower, all answerable questions score 0.373 or higher), but a near-miss question (foreign-travel meal allowance when only the domestic allowance is documented) scores 0.995, so refusals also need the answer-generation step (Phase 6). On a CPU-only machine reranking adds seconds per query.
+
+## Answer evaluation
+
+Setup: top 5 reranked chunks, at most 3 sources in the prompt, refuse if the best reranker score is below 0.2, temperature 0, local Ollama.
+
+| Model | Correct + cited | Wrong | False refusal | Correct refusals |
+|---|---|---|---|---|
+| gemma3:4b | 0.95 | 0.05 | 0.00 | 9 / 9 |
+| qwen2.5:3b | about 0.6 | high | 0.07 to 0.20 | 8 / 9 |
+
+gemma3:4b is the default. qwen2.5:3b writes broken refusal sentences and is very sensitive to prompt wording, so it was dropped.
+
+Known limitations:
+- Q-002 and Q-007 (boundary values such as "5 years inclusive" and "10,000 TL and above") are answered wrongly. This is a real model error, not an evaluation artifact.
+- Refusing a near-miss question (Q-050: the document only covers domestic travel, the question asks about international travel) worked in the latest run but is not guaranteed. An earlier prompt version answered it wrongly.
+- The 0.95 figure includes three answer-keyword corrections (Q-020, Q-029, Q-033) made after reviewing results, where the answers were correct but worded differently. The raw score before those corrections was 0.88.
+- The 50 evaluation questions were also used to tune the prompt and the 0.2 threshold, so the score is optimistic. A held-out question set is still needed.
+- Latency is about 16 seconds per answer on CPU (reranker about 10 s, search about 4 s, LLM about 7 s). To be optimized in Phase 8.

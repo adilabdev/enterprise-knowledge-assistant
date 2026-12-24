@@ -24,7 +24,13 @@ def test_filler_contains_no_digits():
 
 def test_filler_does_not_contain_eval_answer_keywords():
     questions = yaml.safe_load((ROOT / "eval" / "questions.yaml").read_text(encoding="utf-8"))
-    keywords = {k.lower() for q in questions for k in q.get("answer_keywords", []) if not k.isdigit()}
+    keywords = {
+        alternative.lower()
+        for q in questions
+        for keyword in q.get("answer_keywords", [])
+        for alternative in ([keyword] if isinstance(keyword, str) else keyword)
+        if not alternative.isdigit()
+    }
     for text in all_filler_texts():
         for keyword in keywords:
             assert keyword not in text.lower(), (keyword, text)

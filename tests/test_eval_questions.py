@@ -72,10 +72,14 @@ def test_permissions_are_consistent(questions, data):
 
 
 
-def test_keywords_are_strings(questions):
+def test_keywords_are_strings_or_lists_of_strings(questions):
     for q in questions:
         for keyword in q.get("answer_keywords", []):
-            assert isinstance(keyword, str), f"{q['id']}: {keyword!r}"
+            alternatives = [keyword] if isinstance(keyword, str) else keyword
+            assert alternatives, f"{q['id']}: boş alternatif listesi"
+            for alternative in alternatives:
+                assert isinstance(alternative, str), f"{q['id']}: {keyword!r}"
+
 
 def test_keywords_appear_in_expected_facts(questions, data):
     text_of = {f["id"]: f["text"].lower() for f in data["facts"]}
@@ -85,8 +89,8 @@ def test_keywords_appear_in_expected_facts(questions, data):
             continue
         combined = " ".join(text_of[fact_id] for fact_id in q["expected_fact_ids"])
         for keyword in keywords:
-            assert keyword.lower() in combined, f"{q['id']}: '{keyword}'"
-            
+            alternatives = [keyword] if isinstance(keyword, str) else keyword
+            assert any(a.lower() in combined for a in alternatives), f"{q['id']}: '{keyword}'"
 
 
 def test_english_document_has_english_intro(tmp_path):

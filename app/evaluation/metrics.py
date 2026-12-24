@@ -9,6 +9,7 @@ RANKED_TYPES = ("answerable", "boundary")
 
 
 def normalize(text):
+    text = text.replace("İ", "i")
     return re.sub(r"\s+", " ", text).strip().casefold()
 
 

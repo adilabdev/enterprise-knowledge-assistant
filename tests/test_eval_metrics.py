@@ -139,3 +139,7 @@ def test_refusal_analysis_treats_forbidden_and_no_answer_as_should_refuse():
     assert analysis["positives"] == [0.9]
     assert analysis["negatives"] == [0.1, 0.1]
     assert analysis["best"]["accuracy"] == 1.0
+    
+    
+def test_normalize_handles_turkish_dotted_capital_i():
+    assert normalize("İki ay") == normalize("iki ay")

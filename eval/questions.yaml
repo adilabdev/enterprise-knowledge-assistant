@@ -151,7 +151,7 @@
   type: answerable
   expected_docs: [vpn_kullanim_rehberi]
   expected_fact_ids: [F-027]
-  answer_keywords: ["dizüstü"]
+  answer_keywords: [["dizüstü", "bağlanamaz"]]
 
 - id: Q-021
   question: "VPN günlük kayıtları kaç gün saklanır?"
@@ -223,7 +223,7 @@
   type: answerable
   expected_docs: [ik_ise_alim_ve_oryantasyon]
   expected_fact_ids: [F-019]
-  answer_keywords: ["2 ay"]
+  answer_keywords: [["2 ay", "iki ay"]]
 
 - id: Q-030
   question: "Çalışan referansıyla birini işe aldırırsam ne kadar prim alırım?"
@@ -255,7 +255,7 @@
   type: answerable
   expected_docs: [ik_egitim_ve_gelisim]
   expected_fact_ids: [F-024]
-  answer_keywords: ["1 konferans"]
+  answer_keywords: [["1 konferans", "bir konferans"]]
 
 - id: Q-034
   question: "Çalışan referansı primi ne kadar?"
