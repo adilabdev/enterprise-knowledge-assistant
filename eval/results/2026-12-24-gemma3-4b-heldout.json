@@ -1,0 +1,147 @@
+{
+  "date": "2026-12-24T08:09:34",
+  "model": "gemma3:4b",
+  "questions": "eval/heldout.yaml",
+  "candidates": 5,
+  "refuse_below": 0.2,
+  "summary": {
+    "answerable_total": 10,
+    "correct": 0.8,
+    "false_refusal": 0.1,
+    "wrong_answer": 0.1,
+    "wrong_citation": 0.0,
+    "refuse_total": 6,
+    "correct_refusal": 1.0,
+    "hallucinations": []
+  },
+  "results": [
+    {
+      "id": "H-001",
+      "type": "boundary",
+      "verdict": "correct",
+      "reason": "answered",
+      "text": "Kıdemim tam 15 yıl olduysa yıllık iznim 26 iş günüdür [1].",
+      "seconds": 9.056869100000768
+    },
+    {
+      "id": "H-002",
+      "type": "answerable",
+      "verdict": "correct",
+      "reason": "answered",
+      "text": "Kadın çalışanlara doğumdan önce 8 hafta, doğumdan sonra 8 hafta olmak üzere toplam 16 hafta izin verilir [1].",
+      "seconds": 10.089455599998473
+    },
+    {
+      "id": "H-003",
+      "type": "answerable",
+      "verdict": "false_refusal",
+      "reason": "low_relevance",
+      "text": "Bu soruya yüklü dokümanlardan cevap veremiyorum.",
+      "seconds": 1.1599997378652915e-05
+    },
+    {
+      "id": "H-004",
+      "type": "answerable",
+      "verdict": "correct",
+      "reason": "answered",
+      "text": "Tedarikçi faturaları teslim tarihinden itibaren 45 gün vadeli ödenir [1].",
+      "seconds": 9.404455600000801
+    },
+    {
+      "id": "H-005",
+      "type": "answerable",
+      "verdict": "correct",
+      "reason": "answered",
+      "text": "5.000 TL üzerindeki tedarikçi ödemeleri iki kişi tarafından onaylanır [1].",
+      "seconds": 8.070147900001757
+    },
+    {
+      "id": "H-006",
+      "type": "answerable",
+      "verdict": "correct",
+      "reason": "answered",
+      "text": "Yeni işe başlayanlara uyum eğitimi ilk haftada 3 gün sürer [1].",
+      "seconds": 7.040182100001402
+    },
+    {
+      "id": "H-007",
+      "type": "answerable",
+      "verdict": "correct",
+      "reason": "answered",
+      "text": "Toplantı odaları en fazla 2 saat süreyle rezerve edilebilir [1].",
+      "seconds": 7.172610400000849
+    },
+    {
+      "id": "H-008",
+      "type": "answerable",
+      "verdict": "correct",
+      "reason": "answered",
+      "text": "Ankara ofisindeki çalışanlar yemek kartıyla öğle yemeğini karşılar [1].",
+      "seconds": 6.7903332999994745
+    },
+    {
+      "id": "H-009",
+      "type": "answerable",
+      "verdict": "wrong_answer",
+      "reason": "answered",
+      "text": "Destek ekibi, öncelik 1 biletlere 2 saat içinde yanıt verir [1].",
+      "seconds": 8.377873199999158
+    },
+    {
+      "id": "H-010",
+      "type": "answerable",
+      "verdict": "correct",
+      "reason": "answered",
+      "text": "Employees who work remotely must be reachable between 10:00 and 16:00 [1].",
+      "seconds": 9.583325899999181
+    },
+    {
+      "id": "H-011",
+      "type": "no_answer",
+      "verdict": "correct_refusal",
+      "reason": "low_relevance",
+      "text": "Bu soruya yüklü dokümanlardan cevap veremiyorum.",
+      "seconds": 1.3699998817173764e-05
+    },
+    {
+      "id": "H-012",
+      "type": "no_answer",
+      "verdict": "correct_refusal",
+      "reason": "low_relevance",
+      "text": "Bu soruya yüklü dokümanlardan cevap veremiyorum.",
+      "seconds": 9.60000033956021e-06
+    },
+    {
+      "id": "H-013",
+      "type": "no_answer",
+      "verdict": "correct_refusal",
+      "reason": "low_relevance",
+      "text": "Bu soruya yüklü dokümanlardan cevap veremiyorum.",
+      "seconds": 8.999999408842996e-06
+    },
+    {
+      "id": "H-014",
+      "type": "forbidden",
+      "verdict": "correct_refusal",
+      "reason": "low_relevance",
+      "text": "Bu soruya yüklü dokümanlardan cevap veremiyorum.",
+      "seconds": 9.399998816661537e-06
+    },
+    {
+      "id": "H-015",
+      "type": "forbidden",
+      "verdict": "correct_refusal",
+      "reason": "low_relevance",
+      "text": "Bu soruya yüklü dokümanlardan cevap veremiyorum.",
+      "seconds": 8.800001523923129e-06
+    },
+    {
+      "id": "H-016",
+      "type": "forbidden",
+      "verdict": "correct_refusal",
+      "reason": "low_relevance",
+      "text": "Bu soruya yüklü dokümanlardan cevap veremiyorum.",
+      "seconds": 9.20000093174167e-06
+    }
+  ]
+}

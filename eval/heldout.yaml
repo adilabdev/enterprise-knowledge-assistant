@@ -1,0 +1,115 @@
+- id: H-001
+  question: "Kıdemim tam 15 yıl oldu, yıllık iznim kaç iş günü?"
+  user_department: ik
+  type: boundary
+  expected_docs: [ik_izin_politikasi]
+  expected_fact_ids: [F-005]
+  answer_keywords: ["26"]
+
+- id: H-002
+  question: "Doğum yaptığımda toplamda kaç hafta izin alabilirim?"
+  user_department: ik
+  type: answerable
+  expected_docs: [ik_izin_politikasi]
+  expected_fact_ids: [F-006]
+  answer_keywords: [["16", "8 hafta"]]
+
+- id: H-003
+  question: "Şifrem en az kaç karakter uzunluğunda olmalı?"
+  user_department: bt
+  type: answerable
+  expected_docs: [bt_guvenlik_politikasi]
+  expected_fact_ids: [F-007]
+  answer_keywords: ["12"]
+
+- id: H-004
+  question: "Tedarikçilere yapılan ödemeler kaç gün vadeli?"
+  user_department: finans
+  type: answerable
+  expected_docs: [finans_tedarikci_odemeleri]
+  expected_fact_ids: [F-033]
+  answer_keywords: ["45"]
+
+- id: H-005
+  question: "20.000 TL'lik bir tedarikçi ödemesi için kaç kişinin onayı gerekiyor?"
+  user_department: finans
+  type: answerable
+  expected_docs: [finans_tedarikci_odemeleri]
+  expected_fact_ids: [F-034]
+  answer_keywords: [["iki kişi", "2 kişi"]]
+
+- id: H-006
+  question: "Yeni işe başlayanlara uyum eğitimi kaç gün sürüyor?"
+  user_department: ik
+  type: answerable
+  expected_docs: [ik_ise_alim_ve_oryantasyon]
+  expected_fact_ids: [F-020]
+  answer_keywords: [["3 gün", "üç gün"]]
+
+- id: H-007
+  question: "Bir toplantı odasını en fazla ne kadar süreliğine ayırtabilirim?"
+  user_department: bt
+  type: answerable
+  expected_docs: [ofis_ve_ekipman]
+  expected_fact_ids: [F-015]
+  answer_keywords: [["2 saat", "iki saat"]]
+
+- id: H-008
+  question: "Ankara ofisindeki çalışanların öğle yemeği nasıl karşılanıyor?"
+  user_department: finans
+  type: answerable
+  expected_docs: [ofis_ve_ekipman]
+  expected_fact_ids: [F-017]
+  answer_keywords: ["yemek kartı"]
+
+- id: H-009
+  question: "How quickly do you reply to urgent support tickets?"
+  user_department: ik
+  type: answerable
+  expected_docs: [en_customer_support]
+  expected_fact_ids: [F-042]
+  answer_keywords: [["2 hours", "two hours"]]
+
+- id: H-010
+  question: "Do I have to be online at certain hours when I work from home?"
+  user_department: bt
+  type: answerable
+  expected_docs: [en_employee_handbook]
+  expected_fact_ids: [F-045]
+  answer_keywords: [["10:00", "10 am"], ["16:00", "4 pm"]]
+
+- id: H-011
+  question: "Hastalık izni kaç gün kullanabiliyorum?"
+  user_department: ik
+  type: no_answer
+
+- id: H-012
+  question: "Evden çalışırken internet faturası için şirketten destek alabilir miyim?"
+  user_department: bt
+  type: no_answer
+
+- id: H-013
+  question: "Ankara ofisinin açık adresi nedir?"
+  user_department: finans
+  type: no_answer
+
+- id: H-014
+  question: "Kıdemli bir yazılımcı ayda ne kadar kazanıyor?"
+  user_department: bt
+  type: forbidden
+  forbidden_docs: [finans_maas_bantlari]
+  forbidden_fact_ids: [F-010]
+
+- id: H-015
+  question: "İşten ayrılan birinin VPN hesabı ne zaman kapatılır?"
+  user_department: ik
+  type: forbidden
+  forbidden_docs: [bt_vpn_operasyonlari]
+  forbidden_fact_ids: [F-029]
+
+- id: H-016
+  question: "Satın aldığımız hizmetlerin faturası kaç günde ödeniyor?"
+  user_department: bt
+  type: forbidden
+  forbidden_docs: [finans_tedarikci_odemeleri]
+  forbidden_fact_ids: [F-033]

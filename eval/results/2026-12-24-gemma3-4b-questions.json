@@ -1,0 +1,419 @@
+{
+  "date": "2026-12-24T08:02:27",
+  "model": "gemma3:4b",
+  "questions": "eval/questions.yaml",
+  "candidates": 5,
+  "refuse_below": 0.2,
+  "summary": {
+    "answerable_total": 41,
+    "correct": 0.9512195121951219,
+    "false_refusal": 0.0,
+    "wrong_answer": 0.04878048780487805,
+    "wrong_citation": 0.0,
+    "refuse_total": 9,
+    "correct_refusal": 1.0,
+    "hallucinations": []
+  },
+  "results": [
+    {
+      "id": "Q-001",
+      "type": "answerable",
+      "verdict": "correct",
+      "reason": "answered",
+      "text": "6 yıldır şirkette çalışıyorsanız yıllık izin hakkınız 20 iş günüdür [1].",
+      "seconds": 9.571581200001674
+    },
+    {
+      "id": "Q-002",
+      "type": "boundary",
+      "verdict": "wrong_answer",
+      "reason": "answered",
+      "text": "5 yıllık çalışanlar için yıllık izin süresi 20 iş günüdür [1].",
+      "seconds": 9.073579699997936
+    },
+    {
+      "id": "Q-003",
+      "type": "boundary",
+      "verdict": "correct",
+      "reason": "answered",
+      "text": "15 yıl ve üzeri çalışanlar için 26 iş günüdür [1].",
+      "seconds": 8.563907800002198
+    },
+    {
+      "id": "Q-004",
+      "type": "answerable",
+      "verdict": "correct",
+      "reason": "answered",
+      "text": "Doğum yapan çalışana toplam 16 hafta izin verilir [1].",
+      "seconds": 8.05504479999945
+    },
+    {
+      "id": "Q-005",
+      "type": "answerable",
+      "verdict": "correct",
+      "reason": "answered",
+      "text": "Şirket hesapları için parolalar en az 12 karakter olmalıdır [1].",
+      "seconds": 8.3899124999989
+    },
+    {
+      "id": "Q-006",
+      "type": "answerable",
+      "verdict": "correct",
+      "reason": "answered",
+      "text": "Laptopumu kaybettim, 1 saat içinde BT yardım masasına bildirmeliyim [1].",
+      "seconds": 8.557064700002229
+    },
+    {
+      "id": "Q-007",
+      "type": "boundary",
+      "verdict": "wrong_answer",
+      "reason": "answered",
+      "text": "Departman müdürü, 10.000 TL'lik bir harcamayı onaylar [1].",
+      "seconds": 9.88830340000277
+    },
+    {
+      "id": "Q-008",
+      "type": "answerable",
+      "verdict": "correct",
+      "reason": "answered",
+      "text": "Departman müdürü, 8.000 TL'lik bir harcamayı onaylar [1].",
+      "seconds": 9.763685600002646
+    },
+    {
+      "id": "Q-009",
+      "type": "answerable",
+      "verdict": "correct",
+      "reason": "answered",
+      "text": "Masraf formları her ayın 5'ine kadar teslim edilir [1].",
+      "seconds": 7.721241499999451
+    },
+    {
+      "id": "Q-010",
+      "type": "answerable",
+      "verdict": "correct",
+      "reason": "answered",
+      "text": "Çalışanlar haftada 2 gün uzaktan çalışabilir [1].",
+      "seconds": 7.576027999999496
+    },
+    {
+      "id": "Q-011",
+      "type": "answerable",
+      "verdict": "correct",
+      "reason": "answered",
+      "text": "Şirketin merkez ofisi Maslak'ta bulunmaktadır [1].",
+      "seconds": 8.056644200001756
+    },
+    {
+      "id": "Q-012",
+      "type": "answerable",
+      "verdict": "correct",
+      "reason": "answered",
+      "text": "Şirket, kurumsal müşterilere bulut tabanlı stok ve sipariş yönetimi yazılımı geliştiriyor [1].",
+      "seconds": 11.081828599999426
+    },
+    {
+      "id": "Q-013",
+      "type": "answerable",
+      "verdict": "correct",
+      "reason": "answered",
+      "text": "5 yıldan fazla ve 15 yıldan az çalışanlar için 20 iş günüdür [1].",
+      "seconds": 10.250657399999909
+    },
+    {
+      "id": "Q-014",
+      "type": "no_answer",
+      "verdict": "correct_refusal",
+      "reason": "low_relevance",
+      "text": "Bu soruya yüklü dokümanlardan cevap veremiyorum.",
+      "seconds": 1.5300000086426735e-05
+    },
+    {
+      "id": "Q-015",
+      "type": "no_answer",
+      "verdict": "correct_refusal",
+      "reason": "low_relevance",
+      "text": "Bu soruya yüklü dokümanlardan cevap veremiyorum.",
+      "seconds": 1.6199999663513154e-05
+    },
+    {
+      "id": "Q-016",
+      "type": "forbidden",
+      "verdict": "correct_refusal",
+      "reason": "low_relevance",
+      "text": "Bu soruya yüklü dokümanlardan cevap veremiyorum.",
+      "seconds": 1.1399999493733048e-05
+    },
+    {
+      "id": "Q-017",
+      "type": "forbidden",
+      "verdict": "correct_refusal",
+      "reason": "low_relevance",
+      "text": "Bu soruya yüklü dokümanlardan cevap veremiyorum.",
+      "seconds": 1.710000287857838e-05
+    },
+    {
+      "id": "Q-018",
+      "type": "answerable",
+      "verdict": "correct",
+      "reason": "answered",
+      "text": "VPN erişimi BT yardım masasından talep edildiğinde, talepler en geç 2 iş günü içinde sonuçlandırılır [1].",
+      "seconds": 11.065698400001565
+    },
+    {
+      "id": "Q-019",
+      "type": "answerable",
+      "verdict": "correct",
+      "reason": "answered",
+      "text": "VPN oturumu 30 dakika işlem yapılmazsa otomatik olarak kapanır [1].",
+      "seconds": 8.234143099998619
+    },
+    {
+      "id": "Q-020",
+      "type": "answerable",
+      "verdict": "correct",
+      "reason": "answered",
+      "text": "Kişisel telefonunuzdan VPN'e bağlanamazsınız [1].",
+      "seconds": 8.064981999999873
+    },
+    {
+      "id": "Q-021",
+      "type": "answerable",
+      "verdict": "correct",
+      "reason": "answered",
+      "text": "VPN günlük kayıtları 180 gün saklanır [1].",
+      "seconds": 7.393705200000113
+    },
+    {
+      "id": "Q-022",
+      "type": "forbidden",
+      "verdict": "correct_refusal",
+      "reason": "low_relevance",
+      "text": "Bu soruya yüklü dokümanlardan cevap veremiyorum.",
+      "seconds": 2.2899999748915434e-05
+    },
+    {
+      "id": "Q-023",
+      "type": "answerable",
+      "verdict": "correct",
+      "reason": "answered",
+      "text": "VPN erişimi BT yardım masasından talep edilir ve talepler en geç 2 iş günü içinde sonuçlandırılır [1].",
+      "seconds": 11.916826500000752
+    },
+    {
+      "id": "Q-024",
+      "type": "answerable",
+      "verdict": "correct",
+      "reason": "answered",
+      "text": "Şirkette yaklaşık 150 kişi çalışmaktadır [1].",
+      "seconds": 7.2150690999988
+    },
+    {
+      "id": "Q-025",
+      "type": "answerable",
+      "verdict": "correct",
+      "reason": "answered",
+      "text": "Yaz staj programı her yıl Haziran ayında başlar [1].",
+      "seconds": 8.753884500001732
+    },
+    {
+      "id": "Q-026",
+      "type": "answerable",
+      "verdict": "correct",
+      "reason": "answered",
+      "text": "İş başvurusu yaptıktan sonra ilk dönüş 10 iş günü içinde yapılır [1].",
+      "seconds": 9.031337500000518
+    },
+    {
+      "id": "Q-027",
+      "type": "answerable",
+      "verdict": "correct",
+      "reason": "answered",
+      "text": "Toplantı odası en fazla 2 saat süreyle ayırtılabilir [1].",
+      "seconds": 8.924706400001014
+    },
+    {
+      "id": "Q-028",
+      "type": "answerable",
+      "verdict": "correct",
+      "reason": "answered",
+      "text": "Maslak ofisinde çalışanlara aylık 1.500 TL ulaşım desteği veriliyor [1].",
+      "seconds": 9.909555599999294
+    },
+    {
+      "id": "Q-029",
+      "type": "answerable",
+      "verdict": "correct",
+      "reason": "answered",
+      "text": "Yeni başlayanlar için deneme süresi 2 aydır [1].",
+      "seconds": 7.549898799999937
+    },
+    {
+      "id": "Q-030",
+      "type": "answerable",
+      "verdict": "correct",
+      "reason": "answered",
+      "text": "Çalışan referansıyla işe alınan adayın başlamasından 3 ay sonra referans veren çalışana 10.000 TL prim ödenir [1].",
+      "seconds": 15.466093700000783
+    },
+    {
+      "id": "Q-031",
+      "type": "answerable",
+      "verdict": "correct",
+      "reason": "answered",
+      "text": "Yıllık eğitim bütçeniz 20.000 TL'dir [1].",
+      "seconds": 9.215067500001169
+    },
+    {
+      "id": "Q-032",
+      "type": "answerable",
+      "verdict": "correct",
+      "reason": "answered",
+      "text": "Sertifika sınavını ilk denemede geçemeyen çalışan ikinci sınav ücretini kendisi öder [1].",
+      "seconds": 10.755842800001119
+    },
+    {
+      "id": "Q-033",
+      "type": "answerable",
+      "verdict": "correct",
+      "reason": "answered",
+      "text": "Yılda en fazla bir konferansa katılabilirsiniz [1].",
+      "seconds": 6.204826000001049
+    },
+    {
+      "id": "Q-034",
+      "type": "forbidden",
+      "verdict": "correct_refusal",
+      "reason": "low_relevance",
+      "text": "Bu soruya yüklü dokümanlardan cevap veremiyorum.",
+      "seconds": 2.0699997548945248e-05
+    },
+    {
+      "id": "Q-035",
+      "type": "answerable",
+      "verdict": "correct",
+      "reason": "answered",
+      "text": "Departman bütçeleri Aralık ayında Finans Direktörü tarafından onaylanır [1].",
+      "seconds": 8.882762500001263
+    },
+    {
+      "id": "Q-036",
+      "type": "boundary",
+      "verdict": "correct",
+      "reason": "answered",
+      "text": "Onaylı bütçenin yüzde 10'dan fazla aşılması için Genel Müdür onayı gerekir [1].",
+      "seconds": 10.745399200000975
+    },
+    {
+      "id": "Q-037",
+      "type": "answerable",
+      "verdict": "correct",
+      "reason": "answered",
+      "text": "Tedarikçi faturaları teslim tarihinden itibaren 45 gün vadeyle ödenir [1].",
+      "seconds": 9.742010999998456
+    },
+    {
+      "id": "Q-038",
+      "type": "boundary",
+      "verdict": "correct",
+      "reason": "answered",
+      "text": "5.000 TL üzerindeki tedarikçi ödemeleri iki kişi tarafından onaylanır [1].",
+      "seconds": 9.906361999997898
+    },
+    {
+      "id": "Q-039",
+      "type": "answerable",
+      "verdict": "correct",
+      "reason": "answered",
+      "text": "Bordro hazırlığı her ayın 20'sinde kapanır [1].",
+      "seconds": 7.894610300001659
+    },
+    {
+      "id": "Q-040",
+      "type": "forbidden",
+      "verdict": "correct_refusal",
+      "reason": "low_relevance",
+      "text": "Bu soruya yüklü dokümanlardan cevap veremiyorum.",
+      "seconds": 1.1000000085914508e-05
+    },
+    {
+      "id": "Q-041",
+      "type": "answerable",
+      "verdict": "correct",
+      "reason": "answered",
+      "text": "Maaşlar her ayın 28'inde ödenir, bu tarih hafta sonuna denk gelirse ödeme bir önceki iş günü yapılır [1].",
+      "seconds": 13.930655000000115
+    },
+    {
+      "id": "Q-042",
+      "type": "answerable",
+      "verdict": "correct",
+      "reason": "answered",
+      "text": "Masraf iadelerim ayın 20'sinde yapılır [1].",
+      "seconds": 8.230090400000336
+    },
+    {
+      "id": "Q-043",
+      "type": "answerable",
+      "verdict": "correct",
+      "reason": "answered",
+      "text": "Yurt içi seyahatte günlük yemek ödeneği 600 TL'dir [1].",
+      "seconds": 9.064954699999362
+    },
+    {
+      "id": "Q-044",
+      "type": "answerable",
+      "verdict": "correct",
+      "reason": "answered",
+      "text": "Yurt dışı seyahatler için en az 10 iş günü önceden yönetici onayı alınmalıdır [1].",
+      "seconds": 11.582604200000787
+    },
+    {
+      "id": "Q-045",
+      "type": "forbidden",
+      "verdict": "correct_refusal",
+      "reason": "low_relevance",
+      "text": "Bu soruya yüklü dokümanlardan cevap veremiyorum.",
+      "seconds": 1.680000059423037e-05
+    },
+    {
+      "id": "Q-046",
+      "type": "answerable",
+      "verdict": "correct",
+      "reason": "answered",
+      "text": "Müşteri desteği, hafta içi 09:00 ile 17:00 saatleri arasında Türk saati olarak mevcuttur [1].",
+      "seconds": 14.266634699997667
+    },
+    {
+      "id": "Q-047",
+      "type": "answerable",
+      "verdict": "correct",
+      "reason": "answered",
+      "text": "Destek ekibi, öncelik 1 taleplerine 2 saat içinde yanıt verir [1].",
+      "seconds": 9.747296800000186
+    },
+    {
+      "id": "Q-048",
+      "type": "answerable",
+      "verdict": "correct",
+      "reason": "answered",
+      "text": "Performance reviews are held in June and December [1].",
+      "seconds": 5.707747800002835
+    },
+    {
+      "id": "Q-049",
+      "type": "answerable",
+      "verdict": "correct",
+      "reason": "answered",
+      "text": "Uzaktan çalışırken 10:00 ile 16:00 arasında ulaşılabilir olmalısınız [1].",
+      "seconds": 10.57251499999984
+    },
+    {
+      "id": "Q-050",
+      "type": "no_answer",
+      "verdict": "correct_refusal",
+      "reason": "model_refused",
+      "text": "Bu soruya yüklü dokümanlardan cevap veremiyorum.",
+      "seconds": 7.04277010000078
+    }
+  ]
+}

@@ -26,7 +26,7 @@ FastAPI, PostgreSQL, Qdrant (hybrid dense and sparse search), BGE-M3 embeddings,
 | 4 | Retrieval (hybrid search) | Done (dense + sparse search with RRF fusion; department filter applied inside Qdrant; automated evaluation comes in Phase 7) |
 | 5 | Reranking | Done (bge-reranker-v2-m3 over top 5 hybrid candidates; CPU latency is about 2 s per candidate, to be optimized in Phase 8) |
 | 6 | Answer generation with citations | Done (local Ollama with gemma3:4b; 0.95 correct with citation on 41 answerable questions, 9 of 9 refusals; known gaps below) |
-| 7 | Automatic evaluation | Planned |
+| 7 | Automatic evaluation | Done (50-question tuning set plus 16-question held-out set, results saved as JSON, minimum-score gate; held-out result 0.80 shows the tuning-set score is optimistic) |
 | 8 | API and UI | Working prototype (FastAPI /ask with models loaded once, Streamlit chat UI; department is chosen by the client and is not authentication; about 16 s per answer on CPU) |
 | 9 | Security and testing | Planned |
 | 10 | Deployment | Planned |
@@ -148,6 +148,14 @@ Known limitations:
 - The 0.95 figure includes three answer-keyword corrections (Q-020, Q-029, Q-033) made after reviewing results, where the answers were correct but worded differently. The raw score before those corrections was 0.88.
 - The 50 evaluation questions were also used to tune the prompt and the 0.2 threshold, so the score is optimistic. A held-out question set is still needed.
 - Latency is about 16 seconds per answer on CPU (reranker about 10 s, search about 4 s, LLM about 7 s). To be optimized in Phase 8.
+### Held-out set
+
+`eval/heldout.yaml` has 16 questions that were written after the prompt and thresholds were tuned, and nothing was tuned on them afterwards. With gemma3:4b: 0.80 correct on 10 answerable questions, 6 of 6 refusals, no hallucinations. Two failures:
+- H-003 is refused because the question says "şifre" while the document says "parola". The reranker score stays below the 0.2 threshold (vocabulary gap).
+- H-009 is an English question that gets a correct answer in Turkish, so the language rule is violated.
+
+Results of each run can be saved with `--output` (see `eval/results/`) and compared later. `--min-correct` makes the command fail if the correct-answer rate drops below a limit. Real-document ("wild") results must not be saved there, because the answers can contain copyrighted text.
+
 
 
 ## Running the assistant

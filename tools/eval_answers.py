@@ -1,4 +1,8 @@
 import argparse
+import dataclasses
+import datetime
+import json
+import os
 import sys
 
 from app.config import settings
@@ -50,12 +54,26 @@ class Retriever:
         return hits
 
 
+def save_report(path, model, questions_path, candidates, refuse_below, summary, results):
+    report = {
+        "date": datetime.datetime.now().isoformat(timespec="seconds"),
+        "model": model,
+        "questions": questions_path,
+        "candidates": candidates,
+        "refuse_below": refuse_below,
+        "summary": summary,
+        "results": [dataclasses.asdict(result) for result in results],
+    }
+    os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
+    with open(path, "w", encoding="utf-8") as file:
+        json.dump(report, file, ensure_ascii=False, indent=2)
+
 def print_result(result):
     print(f"{result.id:7} {result.type:11} {result.verdict:16} {result.reason:18} {result.seconds:6.1f} sn", flush=True)
 
 
-def main(model, limit, candidates, refuse_below, collection):
-    questions = load_questions(QUESTIONS)
+def main(model, limit, candidates, refuse_below, collection, questions_path, output, min_correct):    
+    questions = load_questions(questions_path)
     if limit:
         questions = questions[:limit]
     retriever = Retriever(collection, candidates, HitCache(CACHE_PATH))
@@ -68,6 +86,8 @@ def main(model, limit, candidates, refuse_below, collection):
         sys.exit(str(error))
 
     summary = summarize_answers(results)
+    if output:
+        save_report(output, model, questions_path, candidates, refuse_below, summary, results)
     print()
     print(f"cevaplanabilir/sınır sorular ({summary['answerable_total']}):")
     print(f"  doğru cevap + doğru atıf: {summary['correct']:.2f}")
@@ -83,6 +103,9 @@ def main(model, limit, candidates, refuse_below, collection):
         print("\nhatalı cevaplar:")
         for result in failures:
             print(f"- {result.id} [{result.verdict}] {result.text[:200]!r}")
+    
+    if min_correct is not None and summary["correct"] < min_correct:
+        sys.exit(f"doğru cevap oranı {summary['correct']:.2f}, alt sınır {min_correct:.2f}")
 
 
 if __name__ == "__main__":
@@ -92,5 +115,9 @@ if __name__ == "__main__":
     parser.add_argument("--candidates", type=int, default=5)
     parser.add_argument("--refuse-below", type=float, default=REFUSE_BELOW)
     parser.add_argument("--collection", default="documents")
+    parser.add_argument("--questions", default=QUESTIONS)
+    parser.add_argument("--output", default=None, help="sonuçları JSON olarak kaydet")
+    parser.add_argument("--min-correct", type=float, default=None, help="doğru oran bunun altındaysa hata ver")
     arguments = parser.parse_args()
-    main(arguments.model, arguments.limit, arguments.candidates, arguments.refuse_below, arguments.collection)
+    main(arguments.model, arguments.limit, arguments.candidates, arguments.refuse_below,
+         arguments.collection, arguments.questions, arguments.output, arguments.min_correct)

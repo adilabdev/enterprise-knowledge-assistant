@@ -13,9 +13,12 @@ def data():
     return load_data(FACTS_FILE)
 
 
-@pytest.fixture(scope="module")
-def questions():
-    return load_data(QUESTIONS_FILE)
+QUESTION_FILES = [QUESTIONS_FILE, QUESTIONS_FILE.parent / "heldout.yaml"]
+
+
+@pytest.fixture(scope="module", params=QUESTION_FILES, ids=lambda path: path.name)
+def questions(request):
+    return load_data(request.param)
 
 
 def visible_docs(documents: dict, user_department: str) -> set[str]:
