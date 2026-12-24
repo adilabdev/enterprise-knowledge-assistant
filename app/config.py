@@ -12,6 +12,8 @@ class Settings(BaseSettings):
     postgres_port: int = 5433
     qdrant_url: str = "http://127.0.0.1:6333"
     log_level: str = "INFO"
+    collection: str = "documents"
+    llm_model: str = "gemma3:4b"
 
 
 settings = Settings()

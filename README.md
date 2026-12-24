@@ -27,7 +27,7 @@ FastAPI, PostgreSQL, Qdrant (hybrid dense and sparse search), BGE-M3 embeddings,
 | 5 | Reranking | Done (bge-reranker-v2-m3 over top 5 hybrid candidates; CPU latency is about 2 s per candidate, to be optimized in Phase 8) |
 | 6 | Answer generation with citations | Done (local Ollama with gemma3:4b; 0.95 correct with citation on 41 answerable questions, 9 of 9 refusals; known gaps below) |
 | 7 | Automatic evaluation | Planned |
-| 8 | API and UI | Planned |
+| 8 | API and UI | Working prototype (FastAPI /ask with models loaded once, Streamlit chat UI; department is chosen by the client and is not authentication; about 16 s per answer on CPU) |
 | 9 | Security and testing | Planned |
 | 10 | Deployment | Planned |
 | 11 | Monitoring | Planned |
@@ -148,3 +148,22 @@ Known limitations:
 - The 0.95 figure includes three answer-keyword corrections (Q-020, Q-029, Q-033) made after reviewing results, where the answers were correct but worded differently. The raw score before those corrections was 0.88.
 - The 50 evaluation questions were also used to tune the prompt and the 0.2 threshold, so the score is optimistic. A held-out question set is still needed.
 - Latency is about 16 seconds per answer on CPU (reranker about 10 s, search about 4 s, LLM about 7 s). To be optimized in Phase 8.
+
+
+## Running the assistant
+
+Requirements: Docker (Qdrant), Ollama with the `gemma3:4b` model, and an indexed corpus (`python -m tools.index_corpus`).
+
+```
+docker compose up -d qdrant
+python -m uvicorn app.main:app --port 8000
+```
+
+Wait for the log line `hazır` (models take 1 to 2 minutes to load). Then open `http://127.0.0.1:8000/docs`, or start the chat UI in a second terminal:
+
+```
+pip install -r requirements-ui.txt
+python -m streamlit run ui/app.py
+```
+
+Security note: the department is sent by the client and the UI only simulates a login. Anyone who can reach the API can claim any department. Real authentication is planned for Phase 9.
