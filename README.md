@@ -193,4 +193,6 @@ Measured on a laptop with 16 GB RAM, a 4 GB GTX 1050 Ti and an HDD:
 - Set `JWT_SECRET` (at least 32 random characters) in `.env`; the server refuses to start without it. Never commit it.
 - Failed logins return the same message for unknown users, wrong passwords and inactive accounts, and a dummy hash is checked for unknown users to keep response times similar.
 
-Known gaps: no limit on login attempts, no way to revoke a token before it expires, no HTTPS (the API is meant for localhost only), and no password reset or admin interface for users.
+Login attempts are limited to 5 failures per 15 minutes for each combination of client IP and username (HTTP 429 with a `Retry-After` header). The counters are kept in memory, so they reset when the server restarts and are not shared between processes. Behind a reverse proxy the client IP would be the proxy's address, which would need extra handling.
+
+Known gaps: no way to revoke a token before it expires, no HTTPS (the API is meant for localhost only), and no password reset or admin interface for users.

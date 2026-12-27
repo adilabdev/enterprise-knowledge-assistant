@@ -7,6 +7,7 @@ from app.config import settings
 from app.generation.answer import Answer, Citation
 from app.generation.llm import LLMUnavailable
 from app.main import app
+from app.auth.throttle import LoginThrottle
 
 SECRET = "t" * 40
 USER = {"id": 7, "username": "ali", "password_hash": "x", "department": "ik", "is_active": True}
@@ -38,6 +39,7 @@ class StubService:
 @pytest.fixture(autouse=True)
 def configure(monkeypatch):
     monkeypatch.setattr(settings, "jwt_secret", SECRET)
+    monkeypatch.setattr(auth_module, "throttle", LoginThrottle())
     monkeypatch.setattr(auth_module, "connect", lambda: FakeConnection())
     monkeypatch.setattr(auth_module, "get_user_by_id", lambda conn, user_id: USER if user_id == 7 else None)
     yield
@@ -139,3 +141,31 @@ def test_login_with_wrong_credentials_is_401(monkeypatch):
     response = client.post("/auth/login", json={"username": "ali", "password": "yanlış"})
     assert response.status_code == 401
     assert response.json()["detail"] == "Kullanıcı adı veya parola hatalı"
+    
+def test_login_is_blocked_after_repeated_failures(monkeypatch):
+    attempts = []
+
+    def failing_authenticate(conn, username, password):
+        attempts.append(username)
+        return None
+
+    monkeypatch.setattr(auth_module, "authenticate", failing_authenticate)
+    body = {"username": "ali", "password": "yanlış"}
+    for _ in range(5):
+        assert client.post("/auth/login", json=body).status_code == 401
+    response = client.post("/auth/login", json=body)
+    assert response.status_code == 429
+    assert int(response.headers["retry-after"]) > 0
+    assert len(attempts) == 5
+
+
+def test_successful_login_resets_the_failure_counter(monkeypatch):
+    results = [None, None, None, None, USER, None, None, None, None]
+
+    def scripted_authenticate(conn, username, password):
+        return results.pop(0)
+
+    monkeypatch.setattr(auth_module, "authenticate", scripted_authenticate)
+    body = {"username": "ali", "password": "x"}
+    statuses = [client.post("/auth/login", json=body).status_code for _ in range(9)]
+    assert statuses == [401, 401, 401, 401, 200, 401, 401, 401, 401]

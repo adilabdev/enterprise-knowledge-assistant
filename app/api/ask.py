@@ -26,7 +26,15 @@ class AskResponse(BaseModel):
     top_score: float | None
 
 
-@router.post("/ask", response_model=AskResponse)
+@router.post(
+    "/ask",
+    response_model=AskResponse,
+    responses={
+        400: {"description": "Geçersiz istek"},
+        401: {"description": "Giriş gerekli veya oturum geçersiz"},
+        503: {"description": "Servis ya da dil modeli hazır değil"},
+    },
+)
 def ask(body: AskRequest, request: Request, user: dict = Depends(current_user)):
     service = getattr(request.app.state, "service", None)
     if service is None:
