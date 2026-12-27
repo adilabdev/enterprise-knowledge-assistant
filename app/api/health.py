@@ -3,11 +3,11 @@ import logging
 
 import httpx
 import psycopg
-from fastapi import APIRouter, Response
+from fastapi import APIRouter, Request, Response
 
 from app.config import settings
 
-router = APIRouter()
+router = APIRouter()    
 logger = logging.getLogger(__name__)
 
 
@@ -42,8 +42,12 @@ def health() -> dict:
 
 
 @router.get("/health/ready")
-def ready(response: Response) -> dict:
-    checks = {"postgres": check_postgres(), "qdrant": check_qdrant()}
+def ready(request: Request, response: Response) -> dict:
+    checks = {
+        "postgres": check_postgres(),
+        "qdrant": check_qdrant(),
+        "models": getattr(request.app.state, "service", None) is not None,
+    }
     if not all(checks.values()):
-        response.status_code = 503   # "su an hizmet veremiyorum"
+        response.status_code = 503   # "şu an hizmet veremiyorum"
     return checks

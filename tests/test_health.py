@@ -18,4 +18,4 @@ def test_ready_returns_503_when_a_dependency_is_down(monkeypatch):
     monkeypatch.setattr(health, "check_qdrant", lambda: False)
     response = client.get("/health/ready")
     assert response.status_code == 503
-    assert response.json() == {"postgres": True, "qdrant": False}
+    assert response.json() == {"postgres": True, "qdrant": False, "models": False}

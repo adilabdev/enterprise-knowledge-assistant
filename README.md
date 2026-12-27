@@ -175,3 +175,12 @@ python -m streamlit run ui/app.py
 ```
 
 Security note: the department is sent by the client and the UI only simulates a login. Anyone who can reach the API can claim any department. Real authentication is planned for Phase 9.
+
+
+## Performance notes
+
+Measured on a laptop with 16 GB RAM, a 4 GB GTX 1050 Ti and an HDD:
+- gemma3:4b only partly fits in VRAM and generates about 4 to 6 tokens per second, which is CPU speed. qwen2.5:3b fits fully and reaches about 30 tokens per second, but its answer quality is much lower.
+- Lowering `num_ctx` from 4096 to 2048 did not improve speed (same answers, same 0.95 score). The limit is model size, not context size. `LLM_NUM_CTX` and `LLM_MODEL` can be changed through environment variables.
+- A full answer takes about 16 to 20 seconds (search about 4 s, reranker on CPU, LLM about 8 to 10 s). Loading the models at startup takes 1 to 2 minutes.
+- Per-stage timings are logged by the API for each request (department, durations, outcome; the question text is not logged).

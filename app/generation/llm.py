@@ -6,18 +6,19 @@ class LLMUnavailable(RuntimeError):
 
 
 class OllamaLLM:
-    def __init__(self, model="qwen2.5:3b", base_url="http://127.0.0.1:11434", timeout=300.0, client=None):
+    def __init__(self, model="gemma3:4b", base_url="http://127.0.0.1:11434", timeout=300.0, client=None, num_ctx=4096):
         self.model = model
         self.base_url = base_url.rstrip("/")
         self.timeout = timeout
         self.client = client or httpx.Client()
+        self.num_ctx = num_ctx
 
     def chat(self, messages):
         payload = {
             "model": self.model,
             "messages": messages,
             "stream": False,
-            "options": {"temperature": 0, "num_ctx": 4096},
+            "options": {"temperature": 0, "num_ctx": self.num_ctx},
         }
         try:
             response = self.client.post(f"{self.base_url}/api/chat", json=payload, timeout=self.timeout)

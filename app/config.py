@@ -14,6 +14,7 @@ class Settings(BaseSettings):
     log_level: str = "INFO"
     collection: str = "documents"
     llm_model: str = "gemma3:4b"
+    llm_num_ctx: int = 4096
 
 
 settings = Settings()

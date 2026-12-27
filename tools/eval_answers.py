@@ -72,12 +72,12 @@ def print_result(result):
     print(f"{result.id:7} {result.type:11} {result.verdict:16} {result.reason:18} {result.seconds:6.1f} sn", flush=True)
 
 
-def main(model, limit, candidates, refuse_below, collection, questions_path, output, min_correct):    
+def main(model, limit, candidates, refuse_below, collection, questions_path, output, min_correct, num_ctx):    
     questions = load_questions(questions_path)
     if limit:
         questions = questions[:limit]
     retriever = Retriever(collection, candidates, HitCache(CACHE_PATH))
-    llm = OllamaLLM(model=model)
+    llm = OllamaLLM(model=model, num_ctx = num_ctx)
     print(f"{len(questions)} soru, model: {model}, aday: {candidates}, eşik: {refuse_below}")
     print(f"{'id':7} {'tür':11} {'sonuç':16} {'neden':18} {'süre':>6}")
     try:
@@ -118,6 +118,7 @@ if __name__ == "__main__":
     parser.add_argument("--questions", default=QUESTIONS)
     parser.add_argument("--output", default=None, help="sonuçları JSON olarak kaydet")
     parser.add_argument("--min-correct", type=float, default=None, help="doğru oran bunun altındaysa hata ver")
+    parser.add_argument("--num-ctx", type=int, default=4096)
     arguments = parser.parse_args()
     main(arguments.model, arguments.limit, arguments.candidates, arguments.refuse_below,
-         arguments.collection, arguments.questions, arguments.output, arguments.min_correct)
+         arguments.collection, arguments.questions, arguments.output, arguments.min_correct, arguments.num_ctx)
