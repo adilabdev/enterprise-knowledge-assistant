@@ -28,7 +28,7 @@ FastAPI, PostgreSQL, Qdrant (hybrid dense and sparse search), BGE-M3 embeddings,
 | 6 | Answer generation with citations | Done (local Ollama with gemma3:4b; 0.95 correct with citation on 41 answerable questions, 9 of 9 refusals; known gaps below) |
 | 7 | Automatic evaluation | Done (50-question tuning set plus 16-question held-out set, results saved as JSON, minimum-score gate; held-out result 0.80 shows the tuning-set score is optimistic) |
 | 8 | API and UI | Working prototype (FastAPI /ask with models loaded once, Streamlit chat UI; department is chosen by the client and is not authentication; about 16 s per answer on CPU) |
-| 9 | Security and testing | Planned |
+|| 9 | Security and testing | In progress (login with bcrypt-hashed passwords and signed tokens; the department comes from the logged-in user, not from the client; missing: rate limiting, token revocation, HTTPS, user administration) |
 | 10 | Deployment | Planned |
 | 11 | Monitoring | Planned |
 
@@ -184,3 +184,13 @@ Measured on a laptop with 16 GB RAM, a 4 GB GTX 1050 Ti and an HDD:
 - Lowering `num_ctx` from 4096 to 2048 did not improve speed (same answers, same 0.95 score). The limit is model size, not context size. `LLM_NUM_CTX` and `LLM_MODEL` can be changed through environment variables.
 - A full answer takes about 16 to 20 seconds (search about 4 s, reranker on CPU, LLM about 8 to 10 s). Loading the models at startup takes 1 to 2 minutes.
 - Per-stage timings are logged by the API for each request (department, durations, outcome; the question text is not logged).
+
+## Authentication
+
+- Users live in the PostgreSQL table `users` (hashed passwords with bcrypt, per-user department, `is_active` flag). Create one with `python -m tools.create_user <username> <department>`; the password is asked interactively.
+- `POST /auth/login` returns a signed token (HS256, 60 minutes). `POST /ask` requires `Authorization: Bearer <token>`.
+- The department is read from the database for the user in the token on every request. The client cannot choose or override it, and the token contains only the user id.
+- Set `JWT_SECRET` (at least 32 random characters) in `.env`; the server refuses to start without it. Never commit it.
+- Failed logins return the same message for unknown users, wrong passwords and inactive accounts, and a dummy hash is checked for unknown users to keep response times similar.
+
+Known gaps: no limit on login attempts, no way to revoke a token before it expires, no HTTPS (the API is meant for localhost only), and no password reset or admin interface for users.

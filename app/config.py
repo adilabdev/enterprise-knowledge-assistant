@@ -15,6 +15,8 @@ class Settings(BaseSettings):
     collection: str = "documents"
     llm_model: str = "gemma3:4b"
     llm_num_ctx: int = 4096
+    jwt_secret: str = ""
+    jwt_expire_minutes: int = 60
 
 
 settings = Settings()

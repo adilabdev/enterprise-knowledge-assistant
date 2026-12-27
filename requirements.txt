@@ -9,3 +9,5 @@ python-docx
 reportlab
 pypdf
 qdrant-client
+bcrypt
+PyJWT

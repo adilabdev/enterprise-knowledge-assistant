@@ -1,6 +1,7 @@
-from fastapi import APIRouter, HTTPException, Request
+from fastapi import APIRouter, Depends, HTTPException, Request
 from pydantic import BaseModel, Field
 
+from app.api.auth import current_user
 from app.generation.llm import LLMUnavailable
 
 router = APIRouter()
@@ -8,8 +9,6 @@ router = APIRouter()
 
 class AskRequest(BaseModel):
     question: str = Field(min_length=1, max_length=1000)
-    # GÜVENSİZ: departman istemciden geliyor. Phase 9'da kimlik doğrulamadan alınacak.
-    department: str
 
 
 class CitationOut(BaseModel):
@@ -28,12 +27,12 @@ class AskResponse(BaseModel):
 
 
 @router.post("/ask", response_model=AskResponse)
-def ask(body: AskRequest, request: Request):
+def ask(body: AskRequest, request: Request, user: dict = Depends(current_user)):
     service = getattr(request.app.state, "service", None)
     if service is None:
         raise HTTPException(status_code=503, detail="Servis hazır değil")
     try:
-        answer = service.ask(body.question, body.department)
+        answer = service.ask(body.question, user["department"])
     except ValueError as error:
         raise HTTPException(status_code=400, detail=str(error))
     except LLMUnavailable as error:
