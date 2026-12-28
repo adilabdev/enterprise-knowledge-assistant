@@ -3,6 +3,27 @@ on: [push, pull_request]
 jobs:
   test:
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: eka
+          POSTGRES_PASSWORD: ci-only-password
+          POSTGRES_DB: eka
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U eka -d eka"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      POSTGRES_USER: eka
+      POSTGRES_PASSWORD: ci-only-password
+      POSTGRES_DB: eka
+      POSTGRES_HOST: 127.0.0.1
+      POSTGRES_PORT: "5432"
+      REQUIRE_DB: "1"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
