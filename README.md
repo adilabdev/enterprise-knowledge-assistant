@@ -11,6 +11,134 @@ A RAG assistant that answers questions about company documents and cites its sou
 - Keep sensitive documents on a local model; only documents marked as safe may be sent to an external LLM.
 - Measure quality automatically with a test set instead of by feel.
 
+## How it works
+
+```mermaid
+flowchart LR
+    UI["Streamlit UI"] -->|"login, then question with token"| API["FastAPI API"]
+    API -->|"user and department"| PG[("PostgreSQL")]
+    API -->|"embed question"| EMB["BGE-M3"]
+    API -->|"hybrid search with department filter"| QD[("Qdrant")]
+    API -->|"rerank top candidates"| RR["bge-reranker-v2-m3"]
+    API -->|"prompt with numbered sources"| LLM["Ollama gemma3:4b"]
+    API -->|"answer with citations, or refusal"| UI
+```
+
+Every answer passes two gates before the user sees it:
+
+```mermaid
+flowchart TD
+    Q["Question"] --> S["Hybrid search, department filter inside Qdrant"]
+    S --> R["Rerank top 5"]
+    R --> G{"Top score at least 0.2?"}
+    G -- no --> X1["Refuse: low relevance"]
+    G -- yes --> L["Local LLM with numbered sources"]
+    L --> C{"Valid citation in the answer?"}
+    C -- no --> X2["Refuse: no valid citation"]
+    C -- yes --> A["Answer with citations"]
+```
+
+
+## Quickstart (Windows PowerShell)
+
+Requirements: Windows 10 or 11, Python 3.12, Git, Docker Desktop, [Ollama](https://ollama.com), about 15 GB of free disk space and 16 GB of RAM.
+
+**1. Get the code and install the dependencies**
+
+```
+git clone https://github.com/adilabdev/enterprise-knowledge-assistant.git
+cd enterprise-knowledge-assistant
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install torch --index-url https://download.pytorch.org/whl/cpu
+pip install -r requirements.txt -r requirements-ml.txt -r requirements-ui.txt
+```
+
+Installing the CPU build of PyTorch first avoids downloading the much larger CUDA build. If PowerShell blocks the activation script, run `Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned` and try again.
+
+**2. Create the `.env` file** (it is ignored by Git and must never be committed)
+
+```
+Copy-Item .env.example .env
+python -c "import secrets; print(secrets.token_urlsafe(48))"
+```
+
+Open `.env`, set `POSTGRES_PASSWORD` to a password of your choice, and paste the printed value after `JWT_SECRET=`. The server refuses to start without a JWT secret of at least 32 characters.
+
+**3. Install the language model**
+
+```
+ollama pull gemma3:4b
+```
+
+**4. Start the databases**
+
+```
+docker compose up -d postgres qdrant
+```
+
+**5. Generate and index the synthetic documents**
+
+```
+python -m synthetic.generate_docs
+python -m tools.index_corpus
+```
+
+The first run downloads BGE-M3 (about 3 GB) and takes a while on a CPU.
+
+**6. Create a user** (the department is one of `genel`, `ik`, `bt`, `finans`; the password needs at least 10 characters)
+
+```
+python -m tools.create_user ayse ik
+```
+
+**7. Start the API and the chat UI**
+
+Either run everything in Docker (the first start downloads the models into a volume, about 6 GB, and can take 15 minutes):
+
+```
+docker compose up -d --build
+```
+
+or run the API directly on your machine (models load in 1 to 2 minutes):
+
+```
+python -m uvicorn app.main:app --port 8000
+```
+
+Wait until the log shows `Application startup complete`, then start the UI in a second terminal:
+
+```
+python -m streamlit run ui/app.py
+```
+
+Open http://localhost:8501 and log in with the user from step 6. Try "Yıllık izin kaç gün?" as an `ik` user, then a salary question to see the refusal.
+
+**8. Check that everything works**
+
+```
+curl.exe -s http://127.0.0.1:8000/health/ready
+python -m pytest -q
+```
+
+### Daily use
+
+- Start: open Docker Desktop and Ollama, then `docker compose up -d` and `python -m streamlit run ui/app.py`.
+- Stop: `docker compose stop`. Your data stays in the Docker volumes.
+- Reset everything, including users and the index: `docker compose down -v` (this also deletes the downloaded models; see Running with Docker).
+
+### Common problems
+
+| Symptom | Cause and fix |
+| --- | --- |
+| Server exits at startup with a JWT error | `JWT_SECRET` in `.env` is empty or shorter than 32 characters |
+| `Server disconnected` right after starting the API | The models are still loading; wait for `Application startup complete` |
+| Readiness check reports the language model as unavailable | Ollama is not running, or `gemma3:4b` was not pulled |
+| Login returns 401 | Wrong username or password, or the user is inactive |
+| Login returns 429 | Too many failed attempts; wait for the `Retry-After` time |
+| Port already in use | Another program uses 8000, 5433 or 6333; stop it or change the port |
+
+
 ## Planned stack
 
 FastAPI, PostgreSQL, Qdrant (hybrid dense and sparse search), BGE-M3 embeddings, bge-reranker-v2-m3, Ollama or an API for the LLM, Streamlit for the UI. No LangChain: the pipeline is written by hand to understand every step.
