@@ -27,8 +27,8 @@ FastAPI, PostgreSQL, Qdrant (hybrid dense and sparse search), BGE-M3 embeddings,
 | 5 | Reranking | Done (bge-reranker-v2-m3 over top 5 hybrid candidates; CPU latency is about 2 s per candidate, to be optimized in Phase 8) |
 | 6 | Answer generation with citations | Done (local Ollama with gemma3:4b; 0.95 correct with citation on 41 answerable questions, 9 of 9 refusals; known gaps below) |
 | 7 | Automatic evaluation | Done (50-question tuning set plus 16-question held-out set, results saved as JSON, minimum-score gate; held-out result 0.80 shows the tuning-set score is optimistic) |
-| 8 | API and UI | Working prototype (FastAPI /ask with models loaded once, Streamlit chat UI; department is chosen by the client and is not authentication; about 16 s per answer on CPU) |
-|| 9 | Security and testing | In progress (login with bcrypt-hashed passwords and signed tokens; the department comes from the logged-in user, not from the client; missing: rate limiting, token revocation, HTTPS, user administration) |
+| 8 | API and UI | Done (FastAPI /ask with models loaded once, Streamlit chat UI, readiness check; about 16 to 20 s per answer on CPU, a hardware limit documented below) |
+| 9 | Security and testing | Done (bcrypt-hashed passwords, signed tokens, department read from the database for the logged-in user, login attempt limiting, database tests run in CI against PostgreSQL; known gaps listed under Authentication) |
 | 10 | Deployment | Planned |
 | 11 | Monitoring | Planned |
 
@@ -38,13 +38,14 @@ FastAPI, PostgreSQL, Qdrant (hybrid dense and sparse search), BGE-M3 embeddings,
 app/
   ingestion/  parsers, cleaning, metadata, chunking
   retrieval/  embedders and the Qdrant indexer
-  api/, main.py, config.py
+    auth/       password hashing, users table, login, tokens, login throttle
+  api/, main.py, config.py, service.py
 synthetic/    fictional company facts, document generator, template filler
-eval/         evaluation questions
-tools/        local helper scripts (inspect chunks, embedding spike, index corpus)
+eval/         evaluation questions (tuning set and held-out set)
+tools/        local helper scripts (index corpus, ask, evaluate answers, create users, API smoke test)
 tests/        automated tests
 docs/         scope and technical decisions
-data/         generated documents (not tracked by Git)
+ui/           Streamlit chat client
 ```
 
 ## Setup (Windows PowerShell, from the project folder)
@@ -174,7 +175,7 @@ pip install -r requirements-ui.txt
 python -m streamlit run ui/app.py
 ```
 
-Security note: the department is sent by the client and the UI only simulates a login. Anyone who can reach the API can claim any department. Real authentication is planned for Phase 9.
+Users must log in first (see Authentication below). Create a user with `python -m tools.create_user <username> <department>` before starting the UI.
 
 
 ## Performance notes
@@ -195,4 +196,12 @@ Measured on a laptop with 16 GB RAM, a 4 GB GTX 1050 Ti and an HDD:
 
 Login attempts are limited to 5 failures per 15 minutes for each combination of client IP and username (HTTP 429 with a `Retry-After` header). The counters are kept in memory, so they reset when the server restarts and are not shared between processes. Behind a reverse proxy the client IP would be the proxy's address, which would need extra handling.
 
-Known gaps: no way to revoke a token before it expires, no HTTPS (the API is meant for localhost only), and no password reset or admin interface for users.
+Known gaps:
+- A token cannot be revoked before it expires (60 minutes). Deactivating a user (`is_active = FALSE`) does take effect immediately, because the user is looked up on every request.
+- No HTTPS: the API is meant for localhost. Over plain HTTP, passwords and tokens travel unencrypted, so a real deployment needs TLS in front of it (Phase 10).
+- No self-registration, password reset or admin interface; users are created from the command line.
+- Login limiting is per process and in memory (see above).
+
+## Continuous integration
+
+GitHub Actions runs the test suite on every push against a PostgreSQL 17 service. In CI the database tests fail instead of being skipped when PostgreSQL is unreachable (`REQUIRE_DB=1`); locally they are skipped when the database is not running. The suite does not need Qdrant, Ollama or the ML models; tests that touch them use fakes.
