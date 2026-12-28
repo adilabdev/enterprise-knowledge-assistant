@@ -106,7 +106,9 @@ or run the API directly on your machine (models load in 1 to 2 minutes):
 python -m uvicorn app.main:app --port 8000
 ```
 
-Wait until the log shows `Application startup complete`, then start the UI in a second terminal:
+Wait until the log shows `Application startup complete`, then start the UI in a second terminal.
+
+Every new terminal needs the virtual environment again: run `.\.venv\Scripts\Activate.ps1` first:
 
 ```
 python -m streamlit run ui/app.py
