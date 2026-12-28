@@ -29,7 +29,7 @@ FastAPI, PostgreSQL, Qdrant (hybrid dense and sparse search), BGE-M3 embeddings,
 | 7 | Automatic evaluation | Done (50-question tuning set plus 16-question held-out set, results saved as JSON, minimum-score gate; held-out result 0.80 shows the tuning-set score is optimistic) |
 | 8 | API and UI | Done (FastAPI /ask with models loaded once, Streamlit chat UI, readiness check; about 16 to 20 s per answer on CPU, a hardware limit documented below) |
 | 9 | Security and testing | Done (bcrypt-hashed passwords, signed tokens, department read from the database for the logged-in user, login attempt limiting, database tests run in CI against PostgreSQL; known gaps listed under Authentication) |
-| 10 | Deployment | Planned |
+| 10 | Deployment | Done for local use (Dockerfile and Compose stack with API, PostgreSQL and Qdrant; Ollama stays on the host; not intended for public hosting, see Running with Docker) |
 | 11 | Monitoring | Planned |
 
 ## Project structure
@@ -177,6 +177,19 @@ python -m streamlit run ui/app.py
 
 Users must log in first (see Authentication below). Create a user with `python -m tools.create_user <username> <department>` before starting the UI.
 
+### Running with Docker
+
+The whole stack (API, PostgreSQL, Qdrant) starts with one command. Ollama stays on the host machine, so install it and pull `gemma3:4b` first.
+
+```
+docker compose up -d
+```
+
+- The API image is built from the `Dockerfile` (CPU-only PyTorch). The first build takes 10 to 20 minutes.
+- The first start downloads BGE-M3 and the reranker (about 6 GB) into the `models` volume. After that the API runs with `HF_HUB_OFFLINE=1`; if you delete the volume (`docker compose down -v`), remove that line once so the models can be downloaded again.
+- The API reaches Ollama through `host.docker.internal:11434`. Create users and index documents from the host (`python -m tools.create_user`, `python -m tools.index_corpus`), because those tools read your local `.env`.
+- Ports are bound to `127.0.0.1` only. `.env`, `data/` and tests are excluded from the image by `.dockerignore`, and the app runs as a non-root user.
+- This is a local, single-machine setup. It is not meant to be exposed to the internet: there is no HTTPS and the models need several GB of RAM.
 
 ## Performance notes
 

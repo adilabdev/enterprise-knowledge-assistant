@@ -49,5 +49,5 @@ def build_service():
     client = connect(settings.qdrant_url)
     return AssistantService(
         client, settings.collection, BGEM3Embedder(), BGEReranker(),
-        OllamaLLM(model=settings.llm_model, num_ctx=settings.llm_num_ctx)
+        OllamaLLM(model=settings.llm_model, num_ctx=settings.llm_num_ctx, base_url=settings.ollama_url)
     )    
